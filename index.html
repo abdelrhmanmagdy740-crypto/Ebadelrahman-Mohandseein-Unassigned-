@@ -1519,7 +1519,7 @@
               <span style="font-size: 10px;">▼</span>
             </button>
             <div class="multiselect-dropdown" id="sv-dropdown-list">
-              <div class="multiselect-actions">
+              <div class="multiselect-actions" id="sv-dropdown-actions">
                 <button type="button" onclick="selectAllSupervisors(true)">تحديد الكل</button>
                 <button type="button" onclick="selectAllSupervisors(false)">إلغاء الكل</button>
               </div>
@@ -1558,7 +1558,7 @@
             <option value="NOT_CHOSEN_ONLY">NOT CHOSEN (أحمر)</option>
             <option value="NOT CHOSEN">NOT CHOSEN & NO_SHOW (غير مختار كلياً)</option>
             <option value="NO_SHOW">NO_SHOW (أحمر داكن)</option>
-            <option value="Suspended">Suspended (أحمر داكن)</option>
+            <option value="Suspended">Suspended (أمر داكن)</option>
           </select>
 
           <button class="btn btn-excel" onclick="exportToExcel()">📥 تصدير Excel</button>
@@ -1655,16 +1655,18 @@
     };
 
     const SUPERVISORS_DB = [
+      { name: "محمد طارق", pass: "1001" },
       { name: "العادل ( دليفري أكس )", pass: "1002" },
       { name: "فوكس ( علي نصر )", pass: "1003" },
       { name: "( سكاي ) محمد خالد", pass: "1004" },
       { name: "كرلس روماني", pass: "1005" },
+      { name: "احمد حفني", pass: "1006" },
       { name: "حسن اسماعيل", pass: "1007" },
       { name: "حسين صلاح", pass: "1008" },
       { name: "اسماعيل علي", pass: "1009" },
       { name: "عبدالرحمن حسين", pass: "1010" },
       { name: "العادل ( روماني سامي )", pass: "1012" },
-      { name: "محمد حسام ( محروس )", pass: "1011" }
+      { name: "ريفو", pass: "1011" }
     ];
 
     let ridersData = [];
@@ -1678,6 +1680,10 @@
     let selectedYesterdaySet = new Set();
 
     let supervisorSortMode = 'fixed';
+
+    function normalizeNameMatch(str) {
+      return (str || '').toString().trim().toLowerCase().replace(/\s+/g, ' ');
+    }
 
     function forceHideIntro() {
       const intro = document.getElementById('intro-screen');
@@ -1788,7 +1794,7 @@
         if (scopeHeader) scopeHeader.innerText = "إجمالي كافة المناطق مجمعة (All Zones)";
       } else {
         if (adminReport) adminReport.classList.add('hidden');
-        if (scopeHeader) scopeHeader.innerText = `إحصائيات مناديب المشرف (${loggedInSupervisor})`;
+        if (scopeHeader) scopeHeader.innerText = `إحصائيات المشرف: ${loggedInSupervisor}`;
       }
 
       const savedTab = localStorage.getItem('auth_active_tab');
@@ -1944,6 +1950,21 @@
       };
     }
 
+    function isRiderAssignedToSupervisor(r, svName) {
+      const target = normalizeNameMatch(svName);
+      if (!target) return true;
+      const sv = normalizeNameMatch(r.supervisor);
+      const fb = normalizeNameMatch(r.feedback);
+      return sv === target || sv.includes(target) || fb === target || fb.includes(target);
+    }
+
+    function getScopedRidersData() {
+      if (currentRole === "supervisor" && loggedInSupervisor) {
+        return ridersData.filter(r => isRiderAssignedToSupervisor(r, loggedInSupervisor));
+      }
+      return ridersData;
+    }
+
     async function fetchManualAssignedData() {
       const spinner = document.getElementById('loading-spinner');
       if (spinner) { spinner.classList.remove('hidden'); spinner.innerText = "⏳ جاري جلب وتحديث البيانات..."; }
@@ -1967,7 +1988,11 @@
         console.error("Fetch Error:", err);
         if (spinner) spinner.innerText = "⚠️ تعذر جلب البيانات. اضغط زر '🔄 تحديث البيانات'.";
       } finally {
-        if (spinner && ridersData.length > 0) spinner.classList.add('hidden');
+        if (spinner && getScopedRidersData().length > 0) spinner.classList.add('hidden');
+        else if (spinner && currentRole === "supervisor") {
+          spinner.classList.remove('hidden');
+          spinner.innerText = `ℹ️ لا توجد بيانات مسجلة للمشرف (${loggedInSupervisor}) في هذا الجدول حالياً.`;
+        }
       }
     }
 
@@ -1986,13 +2011,6 @@
       return s.includes('day by day') || s === 'day' || 
              s.includes('remove') || s.includes('s.p') || 
              s.includes('holiday');
-    }
-
-    function isRiderAssignedToSupervisor(r, svName) {
-      const target = (svName || '').trim().toLowerCase();
-      const sv = (r.supervisor || '').trim().toLowerCase();
-      const fb = (r.feedback || '').trim().toLowerCase();
-      return sv.includes(target) || fb.includes(target);
     }
 
     function getZoneColor(zoneName, index) {
@@ -2065,6 +2083,10 @@
     function updateSvMultiselectLabel() {
       const label = document.getElementById('sv-multiselect-label');
       if (!label) return;
+      if (currentRole === "supervisor") {
+        label.innerText = loggedInSupervisor;
+        return;
+      }
       if (selectedManualSupervisorsSet.size === 0) {
         label.innerText = 'كل المشرفين (S.V)';
       } else if (selectedManualSupervisorsSet.size === 1) {
@@ -2075,6 +2097,7 @@
     }
 
     function selectAllSupervisors(select) {
+      if (currentRole === "supervisor") return;
       const checkboxes = document.querySelectorAll('#sv-checkboxes-container input[type="checkbox"]');
       selectedManualSupervisorsSet.clear();
       checkboxes.forEach(cb => {
@@ -2087,6 +2110,7 @@
     }
 
     function onSupervisorCheckboxChange(cb) {
+      if (currentRole === "supervisor") return;
       if (cb.checked) {
         selectedManualSupervisorsSet.add(cb.value);
       } else {
@@ -2099,11 +2123,13 @@
 
     function populateSupervisorsMultiSelect() {
       const container = document.getElementById('sv-checkboxes-container');
+      const actions = document.getElementById('sv-dropdown-actions');
       if (!container) return;
       container.innerHTML = '';
       selectedManualSupervisorsSet.clear();
 
       if (currentRole === "supervisor") {
+        if (actions) actions.classList.add('hidden');
         selectedManualSupervisorsSet.add(loggedInSupervisor);
         const label = document.createElement('label');
         label.className = 'multiselect-item';
@@ -2115,6 +2141,8 @@
         updateSvMultiselectLabel();
         return;
       }
+
+      if (actions) actions.classList.remove('hidden');
 
       const registeredNames = SUPERVISORS_DB.map(s => s.name);
       const extraNames = [];
@@ -2149,10 +2177,12 @@
       const currentSelected = fbSelect.value;
       fbSelect.innerHTML = '<option value="all">كل الـ Feedback</option>';
 
+      const scoped = getScopedRidersData();
       const fbSet = new Set();
-      ridersData.forEach(r => {
-        const rSv = (r.supervisor || '').trim();
-        const matchSv = (selectedManualSupervisorsSet.size === 0) || selectedManualSupervisorsSet.has(rSv);
+      scoped.forEach(r => {
+        const rSv = normalizeNameMatch(r.supervisor);
+        const matchSv = (currentRole === "supervisor") || (selectedManualSupervisorsSet.size === 0) ||
+                        Array.from(selectedManualSupervisorsSet).some(s => normalizeNameMatch(s) === rSv);
         if (matchSv) {
           const f = (r.feedback || '').trim();
           if (f && f !== '-') fbSet.add(f);
@@ -2217,8 +2247,9 @@
       container.innerHTML = '';
       selectedYesterdaySet.clear();
 
+      const scoped = getScopedRidersData();
       const ySet = new Set();
-      ridersData.forEach(r => {
+      scoped.forEach(r => {
         const yVal = (r.yesterday || '').toString().trim();
         if (yVal && yVal !== '') ySet.add(yVal);
       });
@@ -2239,9 +2270,9 @@
     function populateZonesDropdown() {
       const zoneSelect = document.getElementById('zone-filter');
       zoneSelect.innerHTML = '<option value="all">كل المناطق (Zones)</option>';
+      const scoped = getScopedRidersData();
       const zoneSet = new Set();
-      ridersData.forEach(r => {
-        if (currentRole === "supervisor" && !isRiderAssignedToSupervisor(r, loggedInSupervisor)) return;
+      scoped.forEach(r => {
         const z = (r.area || '').trim(); if (z && z !== '-') zoneSet.add(z);
       });
       Array.from(zoneSet).sort((a,b)=>a.localeCompare(b,'ar')).forEach(z => {
@@ -2251,6 +2282,13 @@
 
     function populateReportSupervisors() {
       const repSelect = document.getElementById('report-supervisor-select');
+      if (!repSelect) return;
+      if (currentRole === "supervisor") {
+        repSelect.innerHTML = `<option value="${loggedInSupervisor}">${loggedInSupervisor}</option>`;
+        repSelect.value = loggedInSupervisor;
+        return;
+      }
+
       repSelect.innerHTML = '<option value="all">كل المشرفين</option>';
       
       const fixedNames = SUPERVISORS_DB.map(s => s.name);
@@ -2353,23 +2391,26 @@
       let grandTotalTarget = 0;
       const svMap = {};
 
-      ridersData.forEach(r => {
+      const scoped = getScopedRidersData();
+
+      scoped.forEach(r => {
         const rZone = (r.area || 'غير محدد').trim();
         if (rZone !== zoneName) return;
 
         const fb = (r.feedback || '').trim();
-        if (!fb || fb === '-') return;
+        const labelName = fb && fb !== '-' ? fb : (r.supervisor || '').trim();
+        if (!labelName || labelName === '-') return;
 
         const isPublished = isStatusPublished(r[dayKey]);
-        const isExcluded = isExcludedFeedback(fb);
+        const isExcluded = isExcludedFeedback(labelName);
 
-        if (selectedSupervisor === 'all' || fb === selectedSupervisor) {
-          if (!svMap[fb]) {
-            svMap[fb] = { name: fb, published: 0, total: 0, isExcluded: isExcluded };
+        if (selectedSupervisor === 'all' || normalizeNameMatch(labelName) === normalizeNameMatch(selectedSupervisor)) {
+          if (!svMap[labelName]) {
+            svMap[labelName] = { name: labelName, published: 0, total: 0, isExcluded: isExcluded };
           }
 
-          if (isPublished) svMap[fb].published += 1;
-          svMap[fb].total += 1;
+          if (isPublished) svMap[labelName].published += 1;
+          svMap[labelName].total += 1;
 
           if (!isExcluded) {
             totalTargetNet += 1;
@@ -2467,10 +2508,13 @@
       if (!container) return;
       container.innerHTML = '';
 
-      const selectedSupervisor = (document.getElementById('report-supervisor-select') ? document.getElementById('report-supervisor-select').value : 'all');
+      const selectedSupervisor = currentRole === "supervisor"
+        ? loggedInSupervisor
+        : (document.getElementById('report-supervisor-select') ? document.getElementById('report-supervisor-select').value : 'all');
 
+      const scoped = getScopedRidersData();
       const zoneSet = new Set();
-      ridersData.forEach(r => {
+      scoped.forEach(r => {
         const z = (r.area || '').trim();
         if (z && z !== '-' && z !== '') zoneSet.add(z);
       });
@@ -2529,15 +2573,19 @@
       const selectedDay = document.getElementById('main-day-filter').value;
       const statusFilter = document.getElementById('today-filter').value;
 
-      return ridersData.filter(r => {
+      const scoped = getScopedRidersData();
+
+      return scoped.filter(r => {
         if (currentRole === "supervisor" && !isRiderAssignedToSupervisor(r, loggedInSupervisor)) return false;
 
         const matchQ = (r.name && r.name.toLowerCase().includes(q)) || 
                        (r.id && r.id.toLowerCase().includes(q)) || 
                        (r.phone && r.phone.toLowerCase().includes(q));
 
-        const rSv = (r.supervisor || '').trim();
-        const matchSv = (selectedManualSupervisorsSet.size === 0) || selectedManualSupervisorsSet.has(rSv);
+        const rSv = normalizeNameMatch(r.supervisor);
+        const matchSv = (currentRole === "supervisor") ||
+                        (selectedManualSupervisorsSet.size === 0) ||
+                        Array.from(selectedManualSupervisorsSet).some(s => normalizeNameMatch(s) === rSv);
 
         const matchZ = (zoneFilter === 'all') || ((r.area || '').trim() === zoneFilter);
         const matchFb = (fbFilter === 'all') || ((r.feedback || '').trim() === fbFilter);
@@ -2568,6 +2616,7 @@
       const filtered = getFilteredRiders();
 
       filtered.forEach((r, idx) => {
+        const displaySv = currentRole === "supervisor" ? (r.supervisor || loggedInSupervisor) : (r.supervisor || '-');
         const tr = document.createElement('tr');
         tr.innerHTML = `
           <td class="col-idx">${idx + 1}</td>
@@ -2582,7 +2631,7 @@
           <td class="copyable col-badge" onclick="copyToClipboard('${r.tomorrow}', event)"><span class="badge ${getBadgeClass(r.tomorrow)}">${r.tomorrow || '-'}</span></td>
           <td class="copyable col-badge" onclick="copyToClipboard('${r.tomorrowLater}', event)"><span class="badge ${getBadgeClass(r.tomorrowLater)}">${r.tomorrowLater || '-'}</span></td>
           <td class="copyable col-fb" onclick="copyToClipboard('${r.feedback}', event)">${renderFeedbackCell(r.feedback)}</td>
-          <td class="copyable col-sv" onclick="copyToClipboard('${r.supervisor}', event)"><strong>${r.supervisor || '-'}</strong></td>
+          <td class="copyable col-sv" onclick="copyToClipboard('${displaySv}', event)"><strong>${displaySv}</strong></td>
         `;
         tbody.appendChild(tr);
       });
@@ -2595,12 +2644,14 @@
       const headers = ["#", "ID", "الاسم", "المنطقة", "الهاتف", "تشغيلة الأمس", "اليوم (Today)", "الغد (Tomorrow)", "الغد لاحقاً", "Feedback", "المشرف (S.V)"];
       let csv = headers.join(",") + "\r\n";
       dataToExport.forEach((row, i) => {
-        csv += [i + 1, row.id, `"${row.name}"`, `"${row.area}"`, row.phone, row.yesterday, row.today, row.tomorrow, row.tomorrowLater, `"${row.feedback}"`, `"${row.supervisor}"`].join(",") + "\r\n";
+        const svVal = currentRole === "supervisor" ? (row.supervisor || loggedInSupervisor) : row.supervisor;
+        csv += [i + 1, row.id, `"${row.name}"`, `"${row.area}"`, row.phone, row.yesterday, row.today, row.tomorrow, row.tomorrowLater, `"${row.feedback}"`, `"${svVal}"`].join(",") + "\r\n";
       });
       const blob = new Blob(["\uFEFF" + csv], { type: 'text/csv;charset=utf-8;' });
       const a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
-      a.download = `Manual_Assigned_${new Date().toISOString().slice(0, 10)}.csv`;
+      const fileSuffix = currentRole === "supervisor" ? `_${loggedInSupervisor}` : "";
+      a.download = `Manual_Assigned${fileSuffix}_${new Date().toISOString().slice(0, 10)}.csv`;
       a.click();
     }
 
@@ -2628,6 +2679,32 @@
     }
 
     /* =================== معالجة الشيتات الـ 13 الأخرى (Generic Engine) =================== */
+    function isGenericRowOwnedBySupervisor(row, headersList, svName) {
+      const target = normalizeNameMatch(svName);
+      if (!target) return true;
+
+      const candidateKeys = headersList.filter(h => {
+        const clean = h.toLowerCase().replace(/[\s_\-]/g, '');
+        return clean.includes('مشرف') || clean === 'sv' || clean.includes('supervisor') || clean.includes('مكتب');
+      });
+
+      if (candidateKeys.length > 0) {
+        return candidateKeys.some(k => {
+          const val = normalizeNameMatch(row[k]);
+          return val === target || val.includes(target);
+        });
+      }
+
+      return headersList.some(h => normalizeNameMatch(row[h]).includes(target));
+    }
+
+    function getScopedGenericData() {
+      if (currentRole === "supervisor" && loggedInSupervisor) {
+        return genericSheetData.filter(row => isGenericRowOwnedBySupervisor(row, genericSheetHeaders, loggedInSupervisor));
+      }
+      return genericSheetData;
+    }
+
     async function fetchGenericSheetData(sheetName) {
       const spinner = document.getElementById('generic-loading-spinner');
       const thead = document.getElementById('generic-table-head');
@@ -2641,30 +2718,39 @@
       try {
         const res = await fetch(`${SCRIPT_URL}?sheet=${encodeURIComponent(sheetName)}`);
         const json = await res.json();
-        genericSheetData = json.data || (Array.isArray(json) ? json : []);
+        const rawRows = json.data || (Array.isArray(json) ? json : []);
         displaySheetLastUpdate(json.lastUpdated);
 
-        if (genericSheetData.length === 0) {
+        if (rawRows.length === 0) {
+          genericSheetData = [];
+          genericSheetHeaders = [];
           spinner.innerText = "ℹ️ هذه الورقة فارغة أو لا توجد بها صفوف مسجلة حالياً في الشيت.";
           document.getElementById('generic-tab-count').innerText = "إجمالي السجلات: 0";
           return;
         }
 
-        genericSheetHeaders = Object.keys(genericSheetData[0]);
-        
+        genericSheetHeaders = Object.keys(rawRows[0]);
+        genericSheetData = rawRows;
+
+        const scopedRows = getScopedGenericData();
+
         selectedZonesSet.clear();
         document.getElementById('generic-search-box').value = '';
         document.getElementById('gen-filter-phone').value = '';
-        document.getElementById('gen-filter-sv').value = 'all';
         document.getElementById('gen-filter-vehicle').value = 'all';
 
         populateGenericFilterDropdowns();
-        renderGenericTable(genericSheetData);
+        renderGenericTable(scopedRows);
+
+        if (scopedRows.length === 0 && currentRole === "supervisor") {
+          spinner.classList.remove('hidden');
+          spinner.innerText = `ℹ️ لا توجد سجلات مسجلة للمشرف (${loggedInSupervisor}) في هذا الجدول حالياً.`;
+        } else {
+          spinner.classList.add('hidden');
+        }
       } catch (err) {
         console.error("Fetch Generic Error:", err);
         spinner.innerText = "⚠️ تعذر جلب بيانات هذه الورقة. تأكد من تطابق اسم التبويب بالشيت ونشر السكريبت.";
-      } finally {
-        if (genericSheetData.length > 0) spinner.classList.add('hidden');
       }
     }
 
@@ -2728,6 +2814,8 @@
     }
 
     function populateGenericFilterDropdowns() {
+      const scopedRows = getScopedGenericData();
+
       const zoneKey = findHeaderKey(['zone', 'المنطقة', 'الزون']);
       const zoneBox = document.getElementById('zone-multiselect-box');
       const zoneContainer = document.getElementById('zone-checkboxes-container');
@@ -2739,7 +2827,7 @@
         if (zoneContainer) {
           zoneContainer.innerHTML = '';
           const zones = new Set();
-          genericSheetData.forEach(r => {
+          scopedRows.forEach(r => {
             const v = (r[zoneKey] || '').toString().trim();
             if (v && v !== '-' && v !== '') zones.add(v);
           });
@@ -2763,7 +2851,11 @@
       const svKey = findHeaderKey(['المشرف المسئول', 'المشرف', 'sv', 's.v', 'المشرف (s.v)']);
       const svSelect = document.getElementById('gen-filter-sv');
       if (svSelect) {
-        if (!svKey) {
+        if (currentRole === "supervisor") {
+          svSelect.style.display = 'inline-block';
+          svSelect.innerHTML = `<option value="${loggedInSupervisor}">${loggedInSupervisor}</option>`;
+          svSelect.value = loggedInSupervisor;
+        } else if (!svKey) {
           svSelect.style.display = 'none';
         } else {
           svSelect.style.display = 'inline-block';
@@ -2789,10 +2881,11 @@
             opt.innerText = sv;
             svSelect.appendChild(opt);
           });
+          svSelect.value = 'all';
         }
       }
 
-      updateFeedbackDropdownOptions('all');
+      updateFeedbackDropdownOptions(currentRole === "supervisor" ? loggedInSupervisor : 'all');
 
       const vehKey = findHeaderKey(['vehicle', 'المركبة', 'نوع المركبة']);
       const vehSelect = document.getElementById('gen-filter-vehicle');
@@ -2803,7 +2896,7 @@
           vehSelect.style.display = 'inline-block';
           vehSelect.innerHTML = '<option value="all">كل الـ Vehicle</option>';
           const vehs = new Set();
-          genericSheetData.forEach(r => {
+          scopedRows.forEach(r => {
             const v = (r[vehKey] || '').toString().trim();
             if (v && v !== '-' && v !== '') vehs.add(v);
           });
@@ -2832,10 +2925,11 @@
       const curVal = fbSelect.value;
       fbSelect.innerHTML = '<option value="all">كل الإفادة الحالية</option>';
 
+      const scopedRows = getScopedGenericData();
       const fbs = new Set();
-      genericSheetData.forEach(r => {
-        const rowSv = svKey ? (r[svKey] || '').toString().trim() : '';
-        if (selectedSv === 'all' || rowSv === selectedSv) {
+      scopedRows.forEach(r => {
+        const rowSv = svKey ? normalizeNameMatch(r[svKey]) : normalizeNameMatch(loggedInSupervisor);
+        if (currentRole === "supervisor" || selectedSv === 'all' || rowSv === normalizeNameMatch(selectedSv)) {
           const v = (r[fbKey] || '').toString().trim();
           if (v && v !== '-' && v !== '') fbs.add(v);
         }
@@ -2856,7 +2950,7 @@
     }
 
     function onSupervisorFilterChange() {
-      const selectedSv = document.getElementById('gen-filter-sv').value;
+      const selectedSv = currentRole === "supervisor" ? loggedInSupervisor : document.getElementById('gen-filter-sv').value;
       updateFeedbackDropdownOptions(selectedSv);
       filterGenericTable();
     }
@@ -2885,8 +2979,9 @@
       }
 
       if (col.includes('مشرف') || col === 'sv') {
-        if (cleanVal && cleanVal !== '-') {
-          return `<span style="${getSupervisorDistinctStyle(cleanVal)}">${cleanVal}</span>`;
+        const displaySv = currentRole === "supervisor" ? (cleanVal || loggedInSupervisor) : cleanVal;
+        if (displaySv && displaySv !== '-') {
+          return `<span style="${getSupervisorDistinctStyle(displaySv)}">${displaySv}</span>`;
         }
       }
 
@@ -2912,19 +3007,23 @@
         const tr = document.createElement('tr');
         let colsHtml = `<td>${idx + 1}</td>`;
         genericSheetHeaders.forEach(h => {
-          const val = row[h] !== undefined && row[h] !== null ? String(row[h]).trim() : '-';
-          const cellContent = renderGenericCellContent(h, val);
-          colsHtml += `<td class="copyable" onclick="copyToClipboard('${val}', event)">${cellContent}</td>`;
+          const rawStr = row[h] !== undefined && row[h] !== null ? String(row[h]).trim() : '';
+          const colNorm = h.toLowerCase().replace(/[\s_\-]/g, '');
+          const effectiveVal = (currentRole === "supervisor" && (colNorm.includes('مشرف') || colNorm === 'sv') && (!rawStr || rawStr === '-'))
+            ? loggedInSupervisor
+            : (rawStr || '-');
+          const cellContent = renderGenericCellContent(h, effectiveVal);
+          colsHtml += `<td class="copyable" onclick="copyToClipboard('${effectiveVal}', event)">${cellContent}</td>`;
         });
         tr.innerHTML = colsHtml;
         tbody.appendChild(tr);
       });
     }
 
-    function filterGenericTable() {
+    function getFilteredGenericRows() {
       const q = document.getElementById('generic-search-box').value.trim().toLowerCase();
       const phoneSearch = document.getElementById('gen-filter-phone').value.trim().toLowerCase();
-      const svVal = document.getElementById('gen-filter-sv').value;
+      const svVal = currentRole === "supervisor" ? loggedInSupervisor : document.getElementById('gen-filter-sv').value;
       const fbVal = document.getElementById('gen-filter-fb').value;
       const vehVal = document.getElementById('gen-filter-vehicle').value;
 
@@ -2934,7 +3033,13 @@
       const fbKey = findHeaderKey(['الافادة الحالية', 'الإفادة الحالية', 'feedback', 'fedback', 'الافادة', 'الإفادة']);
       const vehKey = findHeaderKey(['vehicle', 'المركبة', 'نوع المركبة']);
 
-      const filtered = genericSheetData.filter(row => {
+      const scopedRows = getScopedGenericData();
+
+      return scopedRows.filter(row => {
+        if (currentRole === "supervisor" && !isGenericRowOwnedBySupervisor(row, genericSheetHeaders, loggedInSupervisor)) {
+          return false;
+        }
+
         const matchSearch = !q || genericSheetHeaders.some(h => {
           return String(row[h] || '').toLowerCase().includes(q);
         });
@@ -2950,28 +3055,41 @@
           matchPhone = String(row[phoneKey] || '').toLowerCase().includes(phoneSearch);
         }
 
-        const matchSv = (svVal === 'all') || (svKey && String(row[svKey] || '').trim() === svVal);
+        const matchSv = (currentRole === "supervisor") || (svVal === 'all') ||
+                        (svKey && normalizeNameMatch(row[svKey]) === normalizeNameMatch(svVal));
         const matchFb = (fbVal === 'all') || (fbKey && String(row[fbKey] || '').trim() === fbVal);
         const matchVeh = (vehVal === 'all') || (vehKey && String(row[vehKey] || '').trim() === vehVal);
 
         return matchSearch && matchZone && matchPhone && matchSv && matchFb && matchVeh;
       });
+    }
 
+    function filterGenericTable() {
+      const filtered = getFilteredGenericRows();
       renderGenericTable(filtered);
     }
 
     function exportGenericExcel() {
-      if (!genericSheetData || genericSheetData.length === 0) return alert("لا توجد بيانات متاحة للتصدير.");
+      const rowsToExport = getFilteredGenericRows();
+      if (!rowsToExport || rowsToExport.length === 0) return alert("لا توجد بيانات متاحة للتصدير.");
       let csv = ["#", ...genericSheetHeaders.map(h => `"${h}"`)].join(",") + "\r\n";
-      genericSheetData.forEach((row, i) => {
-        const rowVals = [i + 1, ...genericSheetHeaders.map(h => `"${(row[h] || '').toString().replace(/"/g, '""')}"`)];
+      rowsToExport.forEach((row, i) => {
+        const rowVals = [i + 1, ...genericSheetHeaders.map(h => {
+          const rawStr = (row[h] || '').toString().trim();
+          const colNorm = h.toLowerCase().replace(/[\s_\-]/g, '');
+          const effectiveVal = (currentRole === "supervisor" && (colNorm.includes('مشرف') || colNorm === 'sv') && (!rawStr || rawStr === '-'))
+            ? loggedInSupervisor
+            : rawStr;
+          return `"${effectiveVal.replace(/"/g, '""')}"`;
+        })];
         csv += rowVals.join(",") + "\r\n";
       });
       const blob = new Blob(["\uFEFF" + csv], { type: 'text/csv;charset=utf-8;' });
       const a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
       const meta = SHEET_BILINGUAL_META[activeSheetTab] || { en: activeSheetTab, ar: "" };
-      a.download = `${meta.en}_${new Date().toISOString().slice(0, 10)}.csv`;
+      const fileSuffix = currentRole === "supervisor" ? `_${loggedInSupervisor}` : "";
+      a.download = `${meta.en}${fileSuffix}_${new Date().toISOString().slice(0, 10)}.csv`;
       a.click();
     }
 
