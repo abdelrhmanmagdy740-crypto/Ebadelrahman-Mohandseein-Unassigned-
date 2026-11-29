@@ -6,41 +6,41 @@
   <title>Mohandiseen 3PLs-Dashboard | بوابة العمليات اللوجستية</title>
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@400;600;700;800;900&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
   <style>
-    /* 1. السمة الليلية: (الأسود العميق + النبيتي الملكي + البيج الدافئ + الأبيض) */
+    /* 1. الواجهة الليلية: (أسود + أحمر نبيتي ملكي + بيج) */
     html[data-theme="dark"] {
       --bg-main: #050507;
-      --bg-card: #110d14;
-      --bg-inner: #1b1520;
-      --input-bg: #140f18;
-      --text-main: #ffffff;
-      --text-muted: #d6ccc2;
-      --border-accent: #9f1239;
-      --border-subtle: #431826;
-      --table-border: #561629;
+      --bg-card: #0e0a0e;
+      --bg-inner: #181016;
+      --input-bg: #120c11;
+      --text-main: #fef3c7;
+      --text-muted: #e6d5b8;
+      --border-accent: #881337;
+      --border-subtle: #4c0519;
+      --table-border: #630a24;
       --orange-accent: #fef3c7;
-      --red-accent: #f87171;
+      --red-accent: #9f1239;
       --beige-accent: #fef3c7;
-      --nav-bg: linear-gradient(90deg, #330714 0%, #09070b 55%, #050507 100%);
-      --card-shadow: 0 10px 28px rgba(0, 0, 0, 0.85);
+      --nav-bg: linear-gradient(90deg, #4c0519 0%, #14050a 55%, #050507 100%);
+      --card-shadow: 0 10px 28px rgba(0, 0, 0, 0.88);
     }
 
-    /* 2. السمة النهارية: (الأبيض الناصع + الرصاصي + الأسود + الأزرق الملكي) */
+    /* 2. الواجهة النهارية: (أبيض + رمادي غامق + أزرق) */
     html[data-theme="light"] {
-      --bg-main: #f8fafc;
+      --bg-main: #ffffff;
       --bg-card: #ffffff;
-      --bg-inner: #f1f5f9;
+      --bg-inner: #e2e8f0;
       --input-bg: #ffffff;
-      --text-main: #0f172a;
-      --text-muted: #475569;
+      --text-main: #1e293b;
+      --text-muted: #334155;
       --border-accent: #1d4ed8;
-      --border-subtle: #cbd5e1;
-      --table-border: #94a3b8;
-      --orange-accent: #2563eb;
+      --border-subtle: #334155;
+      --table-border: #475569;
+      --orange-accent: #1d4ed8;
       --burgundy: #1e40af;
-      --red-accent: #dc2626;
+      --red-accent: #1d4ed8;
       --beige-accent: #1e293b;
-      --nav-bg: linear-gradient(90deg, #dbeafe 0%, #f8fafc 55%, #ffffff 100%);
-      --card-shadow: 0 6px 22px rgba(15, 23, 42, 0.08);
+      --nav-bg: linear-gradient(90deg, #dbeafe 0%, #f1f5f9 55%, #ffffff 100%);
+      --card-shadow: 0 6px 22px rgba(30, 41, 59, 0.09);
     }
 
     * {
@@ -69,7 +69,7 @@
     #intro-screen {
       position: fixed;
       inset: 0;
-      background: radial-gradient(circle at center, #2b0610 0%, #050507 100%);
+      background: radial-gradient(circle at center, #4c0519 0%, #050507 100%);
       z-index: 99999;
       display: flex;
       flex-direction: column;
@@ -86,9 +86,9 @@
     }
 
     @keyframes pulseGlow {
-      0% { transform: scale(0.97); box-shadow: 0 0 35px rgba(159, 18, 57, 0.45); }
-      50% { transform: scale(1.03); box-shadow: 0 0 58px rgba(254, 243, 199, 0.22); }
-      100% { transform: scale(0.97); box-shadow: 0 0 35px rgba(159, 18, 57, 0.45); }
+      0% { transform: scale(0.97); box-shadow: 0 0 35px rgba(136, 19, 55, 0.55); }
+      50% { transform: scale(1.03); box-shadow: 0 0 58px rgba(254, 243, 199, 0.28); }
+      100% { transform: scale(0.97); box-shadow: 0 0 35px rgba(136, 19, 55, 0.55); }
     }
 
     .intro-logo-container {
@@ -96,7 +96,7 @@
       height: 220px;
       border-radius: 50%;
       padding: 5px;
-      background: linear-gradient(135deg, var(--border-accent), var(--orange-accent));
+      background: linear-gradient(135deg, #881337, #fef3c7);
       overflow: hidden;
       display: flex;
       align-items: center;
@@ -115,14 +115,14 @@
       margin-top: 22px;
       font-size: 25px;
       font-weight: 900;
-      color: #ffffff;
+      color: #fef3c7;
       letter-spacing: 0.6px;
     }
 
     .skip-intro-btn {
       margin-top: 14px;
-      background: rgba(15, 13, 17, 0.75);
-      border: 1px solid rgba(254, 243, 199, 0.35);
+      background: rgba(5, 5, 7, 0.8);
+      border: 1px solid rgba(254, 243, 199, 0.45);
       color: #fef3c7;
       padding: 6px 18px;
       border-radius: 20px;
@@ -132,8 +132,8 @@
     }
 
     .skip-intro-btn:hover {
-      background: var(--border-accent);
-      color: #ffffff;
+      background: #881337;
+      color: #fef3c7;
     }
 
     /* الشريط العلوي */
@@ -180,9 +180,9 @@
     }
 
     .top-engineer-signature {
-      background: rgba(159, 18, 57, 0.22);
+      background: rgba(136, 19, 55, 0.25);
       border: 1px solid var(--border-accent);
-      color: var(--orange-accent);
+      color: #fef3c7;
       padding: 6px 15px;
       border-radius: 20px;
       font-size: 12.5px;
@@ -195,7 +195,7 @@
 
     html[data-theme="light"] .top-engineer-signature {
       background: #eff6ff;
-      border-color: #3b82f6;
+      border-color: #1d4ed8;
       color: #1d4ed8;
     }
 
@@ -246,8 +246,16 @@
       align-items: center;
       justify-content: flex-start;
       background:
-        radial-gradient(circle at center, rgba(10, 2, 4, 0.85) 0%, rgba(5, 5, 7, 0.98) 100%),
-        radial-gradient(circle at 50% 30%, rgba(159, 18, 57, 0.4) 0%, rgba(76, 5, 25, 0.2) 70%),
+        radial-gradient(circle at center, rgba(12, 3, 7, 0.86) 0%, rgba(5, 5, 7, 0.98) 100%),
+        radial-gradient(circle at 50% 30%, rgba(136, 19, 55, 0.45) 0%, rgba(76, 5, 25, 0.22) 70%),
+        url("https://upload.wikimedia.org/wikipedia/commons/b/b4/Flag_of_the_Ottoman_Empire_%281844%E2%80%931922%29.svg") center/cover no-repeat;
+      background-attachment: fixed;
+    }
+
+    html[data-theme="light"] #portal-hub-view {
+      background:
+        radial-gradient(circle at center, rgba(255, 255, 255, 0.92) 0%, rgba(226, 232, 240, 0.96) 100%),
+        radial-gradient(circle at 50% 30%, rgba(29, 78, 216, 0.14) 0%, rgba(30, 41, 59, 0.08) 70%),
         url("https://upload.wikimedia.org/wikipedia/commons/b/b4/Flag_of_the_Ottoman_Empire_%281844%E2%80%931922%29.svg") center/cover no-repeat;
       background-attachment: fixed;
     }
@@ -257,14 +265,20 @@
       margin-bottom: 20px;
       position: relative;
       z-index: 2;
-      background: rgba(17, 13, 20, 0.88);
+      background: rgba(14, 10, 14, 0.9);
       padding: 14px 30px;
       border-radius: 18px;
-      border: 1px solid rgba(159, 18, 57, 0.72);
+      border: 1px solid rgba(136, 19, 55, 0.75);
       box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
       backdrop-filter: blur(8px);
       width: 100%;
       max-width: 780px;
+    }
+
+    html[data-theme="light"] .quran-header-banner {
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid #1d4ed8;
+      box-shadow: 0 8px 24px rgba(30, 41, 59, 0.1);
     }
 
     .quran-ayah {
@@ -275,6 +289,11 @@
       margin: 0;
       line-height: 1.55;
       text-shadow: 0 0 18px rgba(254, 243, 199, 0.35), 0 2px 10px rgba(0, 0, 0, 0.85);
+    }
+
+    html[data-theme="light"] .quran-ayah {
+      color: #1d4ed8;
+      text-shadow: none;
     }
 
     .hub-header {
@@ -292,13 +311,22 @@
       display: block;
     }
 
+    html[data-theme="light"] .hub-crescent-icon {
+      color: #1d4ed8;
+      text-shadow: none;
+    }
+
     .hub-main-title-en {
       font-size: 26px;
       font-weight: 900;
-      color: #ffffff;
+      color: #fef3c7;
       margin: 0;
       letter-spacing: 0.6px;
       direction: ltr;
+    }
+
+    html[data-theme="light"] .hub-main-title-en {
+      color: #1e293b;
     }
 
     .hub-main-title-ar {
@@ -308,11 +336,19 @@
       margin-top: 4px;
     }
 
+    html[data-theme="light"] .hub-main-title-ar {
+      color: #1d4ed8;
+    }
+
     .hub-sub-title {
       font-size: 13.5px;
-      color: #e2e8f0;
+      color: #e6d5b8;
       margin-top: 6px;
       font-weight: 600;
+    }
+
+    html[data-theme="light"] .hub-sub-title {
+      color: #334155;
     }
 
     .hub-categories-grid {
@@ -326,8 +362,8 @@
     }
 
     .hub-category-card {
-      background: rgba(17, 13, 20, 0.9);
-      border: 1px solid rgba(159, 18, 57, 0.62);
+      background: rgba(14, 10, 14, 0.92);
+      border: 1px solid rgba(136, 19, 55, 0.65);
       backdrop-filter: blur(12px);
       border-radius: 18px;
       padding: 20px 18px;
@@ -336,9 +372,19 @@
       flex-direction: column;
     }
 
+    html[data-theme="light"] .hub-category-card {
+      background: rgba(255, 255, 255, 0.95);
+      border: 1px solid #334155;
+      box-shadow: 0 8px 24px rgba(30, 41, 59, 0.09);
+    }
+
     .hub-category-card:hover {
       transform: translateY(-4px);
       border-color: #fef3c7;
+    }
+
+    html[data-theme="light"] .hub-category-card:hover {
+      border-color: #1d4ed8;
     }
 
     .hub-cat-title {
@@ -349,8 +395,13 @@
       align-items: center;
       gap: 10px;
       padding-bottom: 12px;
-      border-bottom: 1px solid rgba(254, 243, 199, 0.16);
+      border-bottom: 1px solid rgba(254, 243, 199, 0.18);
       margin-bottom: 14px;
+    }
+
+    html[data-theme="light"] .hub-cat-title {
+      color: #1e293b;
+      border-bottom: 1px solid #cbd5e1;
     }
 
     .hub-sheets-list {
@@ -361,9 +412,9 @@
     }
 
     .hub-sheet-btn {
-      background: rgba(27, 21, 32, 0.9);
-      border: 1px solid rgba(159, 18, 57, 0.42);
-      color: #ffffff;
+      background: rgba(24, 16, 22, 0.92);
+      border: 1px solid rgba(136, 19, 55, 0.45);
+      color: #fef3c7;
       padding: 10px 14px;
       border-radius: 10px;
       cursor: pointer;
@@ -373,34 +424,62 @@
       text-align: right;
     }
 
+    html[data-theme="light"] .hub-sheet-btn {
+      background: #f8fafc;
+      border: 1px solid #334155;
+      color: #1e293b;
+    }
+
     .hub-sheet-btn:hover {
-      background: linear-gradient(90deg, #9f1239 0%, #4c0519 100%);
+      background: linear-gradient(90deg, #881337 0%, #4c0519 100%);
       border-color: #fef3c7;
       padding-right: 18px;
+    }
+
+    html[data-theme="light"] .hub-sheet-btn:hover {
+      background: linear-gradient(90deg, #1d4ed8 0%, #1e40af 100%);
+      border-color: #1d4ed8;
+      color: #ffffff;
     }
 
     .btn-title-en {
       display: block;
       font-size: 13.5px;
       font-weight: 800;
-      color: #ffffff;
+      color: inherit;
     }
 
     .btn-title-ar {
       display: block;
       font-size: 11.5px;
       font-weight: 600;
-      color: #fef3c7;
+      color: #e6d5b8;
       margin-top: 2px;
     }
 
+    html[data-theme="light"] .btn-title-ar {
+      color: #334155;
+    }
+
     .hub-sheet-btn:hover .btn-title-ar {
-      color: #ffffff;
+      color: #fef3c7;
+    }
+
+    html[data-theme="light"] .hub-sheet-btn:hover .btn-title-ar {
+      color: #e0e7ff;
     }
 
     .hub-sheet-btn .arrow-icon {
       font-size: 12px;
       color: #fef3c7;
+    }
+
+    html[data-theme="light"] .hub-sheet-btn .arrow-icon {
+      color: #1d4ed8;
+    }
+
+    html[data-theme="light"] .hub-sheet-btn:hover .arrow-icon {
+      color: #ffffff;
     }
 
     /* شريط الأقسام السفلي */
@@ -420,7 +499,7 @@
 
     .btn-return-hub {
       background: var(--border-accent);
-      color: #ffffff;
+      color: #fef3c7;
       border: 1px solid var(--border-accent);
       padding: 7px 14px;
       border-radius: 8px;
@@ -430,6 +509,10 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
+    }
+
+    html[data-theme="light"] .btn-return-hub {
+      color: #ffffff;
     }
 
     .btn-return-hub:hover {
@@ -630,7 +713,7 @@
 
     .btn-login-action {
       background: var(--border-accent);
-      color: #fff;
+      color: #fef3c7;
       width: 100%;
       padding: 13px;
       font-size: 15.5px;
@@ -640,6 +723,10 @@
       cursor: pointer;
       margin-top: 6px;
       box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    html[data-theme="light"] .btn-login-action {
+      color: #ffffff;
     }
 
     .btn-login-action:hover {
@@ -710,6 +797,10 @@
 
     .btn-sort-toggle:hover {
       background: var(--border-accent);
+      color: #fef3c7;
+    }
+
+    html[data-theme="light"] .btn-sort-toggle:hover {
       color: #ffffff;
     }
 
@@ -876,6 +967,11 @@
       min-width: 125px;
     }
 
+    .sv-locked-filter {
+      border-color: var(--border-accent) !important;
+      font-weight: 800 !important;
+    }
+
     .multiselect-container {
       position: relative;
       display: inline-block;
@@ -986,13 +1082,13 @@
     }
 
     html[data-theme="dark"] th {
-      background: linear-gradient(180deg, #09090b 0%, #1e1520 100%) !important;
-      color: #ffffff !important;
+      background: linear-gradient(180deg, #050507 0%, #2a0712 100%) !important;
+      color: #fef3c7 !important;
     }
 
     html[data-theme="light"] th {
-      background: linear-gradient(180deg, #f1f5f9 0%, #e2e8f0 100%) !important;
-      color: #0f172a !important;
+      background: linear-gradient(180deg, #e2e8f0 0%, #cbd5e1 100%) !important;
+      color: #1e293b !important;
     }
 
     td {
@@ -1012,7 +1108,7 @@
     }
 
     html[data-theme="dark"] tbody tr:hover {
-      background: rgba(159, 18, 57, 0.16);
+      background: rgba(136, 19, 55, 0.18);
     }
 
     .copyable {
@@ -1026,7 +1122,7 @@
 
     /* البادجات والحالات */
     .badge-yesterday-absence {
-      background: #09090b !important;
+      background: #050507 !important;
       color: #ff4d5a !important;
       font-weight: 900 !important;
       padding: 5px 12px;
@@ -1045,8 +1141,8 @@
     }
 
     .badge-published {
-      background: rgba(37, 99, 235, 0.16);
-      color: #3b82f6;
+      background: rgba(29, 78, 216, 0.16);
+      color: #60a5fa;
       border: 1px solid #3b82f6;
     }
 
@@ -1056,7 +1152,7 @@
 
     .badge-evaluated {
       background: rgba(34, 197, 94, 0.16);
-      color: #22c55e;
+      color: #4ade80;
       border: 1px solid #16a34a;
     }
 
@@ -1066,7 +1162,7 @@
 
     .badge-not-chosen {
       background: rgba(239, 68, 68, 0.16);
-      color: #ef4444;
+      color: #f87171;
       border: 1px solid #dc2626;
     }
 
@@ -1076,7 +1172,7 @@
 
     .badge-dark-red-highlight {
       background: #7f1d1d !important;
-      color: #ffffff !important;
+      color: #fef3c7 !important;
       border: 1px solid #991b1b !important;
       font-weight: 900;
     }
@@ -1499,7 +1595,7 @@
               🔤 الترتيب: معتمد
             </button>
             <div style="display: flex; align-items: center; gap: 6px;">
-              <label style="margin: 0; font-size: 12px; font-weight: bold;">تصفية المشرف:</label>
+              <label style="margin: 0; font-size: 12px; font-weight: bold;">فلتر المشرف:</label>
               <select id="report-supervisor-select" style="width: auto; padding: 6px 12px; font-size: 12px;" class="filter-select" onchange="renderSupervisorReport()">
                 <option value="all">كل المشرفين</option>
               </select>
@@ -1515,7 +1611,7 @@
           
           <div class="multiselect-container" id="sv-multiselect-box">
             <button type="button" class="multiselect-btn" onclick="toggleSvDropdown()">
-              <span id="sv-multiselect-label">كل المشرفين (S.V)</span>
+              <span id="sv-multiselect-label">فلتر المشرف (S.V)</span>
               <span style="font-size: 10px;">▼</span>
             </button>
             <div class="multiselect-dropdown" id="sv-dropdown-list">
@@ -1558,7 +1654,7 @@
             <option value="NOT_CHOSEN_ONLY">NOT CHOSEN (أحمر)</option>
             <option value="NOT CHOSEN">NOT CHOSEN & NO_SHOW (غير مختار كلياً)</option>
             <option value="NO_SHOW">NO_SHOW (أحمر داكن)</option>
-            <option value="Suspended">Suspended (أمر داكن)</option>
+            <option value="Suspended">Suspended (أحمر داكن)</option>
           </select>
 
           <button class="btn btn-excel" onclick="exportToExcel()">📥 تصدير Excel</button>
@@ -1617,7 +1713,9 @@
           </div>
 
           <input type="text" id="gen-filter-phone" class="search-input" placeholder="📞 بحث برقم الهاتف..." onkeyup="filterGenericTable()" style="min-width: 150px; flex: 1;">
-          <select id="gen-filter-sv" class="filter-select" onchange="onSupervisorFilterChange()"><option value="all">كل المشرفين</option></select>
+          <select id="gen-filter-sv" class="filter-select" aria-label="فلتر المشرف" onchange="onSupervisorFilterChange()">
+            <option value="all">فلتر المشرف: الكل</option>
+          </select>
           <select id="gen-filter-fb" class="filter-select" onchange="filterGenericTable()"><option value="all">كل الإفادة الحالية</option></select>
           <select id="gen-filter-vehicle" class="filter-select" onchange="filterGenericTable()"><option value="all">كل الـ Vehicle</option></select>
         </div>
@@ -1655,18 +1753,16 @@
     };
 
     const SUPERVISORS_DB = [
-      { name: "محمد طارق", pass: "1001" },
-      { name: "العادل ( دليفري أكس )", pass: "1002" },
-      { name: "فوكس ( علي نصر )", pass: "1003" },
-      { name: "( سكاي ) محمد خالد", pass: "1004" },
-      { name: "كرلس روماني", pass: "1005" },
-      { name: "احمد حفني", pass: "1006" },
-      { name: "حسن اسماعيل", pass: "1007" },
-      { name: "حسين صلاح", pass: "1008" },
-      { name: "اسماعيل علي", pass: "1009" },
-      { name: "عبدالرحمن حسين", pass: "1010" },
-      { name: "العادل ( روماني سامي )", pass: "1012" },
-      { name: "ريفو", pass: "1011" }
+      { name: "سكاي ( محمد خالد )", pass: "1001" },
+      { name: "اسماعيل علي", pass: "1002" },
+      { name: "( العادل ( دليفري أكس )", pass: "1003" },
+      { name: "( العادل ( روماني سامي )", pass: "1004" },
+      { name: "حسن اسماعيل", pass: "1005" },
+      { name: "حسين صلاح", pass: "1006" },
+      { name: "عبدالرحمن حسين", pass: "1007" },
+      { name: "( فوكس ( علي نصر )", pass: "1008" },
+      { name: "كرلس روماني", pass: "1009" },
+      { name: "( محمد حسام ( محروس )", pass: "1010" }
     ];
 
     let ridersData = [];
@@ -1682,7 +1778,19 @@
     let supervisorSortMode = 'fixed';
 
     function normalizeNameMatch(str) {
-      return (str || '').toString().trim().toLowerCase().replace(/\s+/g, ' ');
+      return (str || '')
+        .toString()
+        .replace(/[()]/g, ' ')
+        .trim()
+        .toLowerCase()
+        .replace(/\s+/g, ' ');
+    }
+
+    function getAllowedSupervisorNames() {
+      const base = SUPERVISORS_DB.map(s => s.name);
+      return supervisorSortMode === 'alphabetical'
+        ? [...base].sort((a, b) => a.localeCompare(b, 'ar'))
+        : base;
     }
 
     function forceHideIntro() {
@@ -1701,6 +1809,9 @@
       } else {
         if (icon) icon.innerText = '☀️';
         if (label) label.innerText = 'نهاري';
+      }
+      if (activeSheetTab === 'Manual Assigned' && currentRole === 'admin' && ridersData.length > 0) {
+        renderSupervisorReport();
       }
     }
 
@@ -2019,13 +2130,13 @@
       if (currentTheme === 'light') {
         if (z.includes('mohandiseen') || z.includes('مهندس')) return "#1d4ed8";
         if (z.includes('hadayek') || z.includes('حدائق')) return "#2563eb";
-        if (z.includes('shobra') || z.includes('شبرا')) return "#475569";
-        return ["#1d4ed8", "#2563eb", "#475569", "#0f766e", "#334155"][index % 5];
+        if (z.includes('shobra') || z.includes('شبرا')) return "#334155";
+        return ["#1d4ed8", "#2563eb", "#334155", "#1e40af", "#475569"][index % 5];
       } else {
-        if (z.includes('mohandiseen') || z.includes('مهندس')) return "#fb7185";
-        if (z.includes('hadayek') || z.includes('حدائق')) return "#f43f5e";
-        if (z.includes('shobra') || z.includes('شبرا')) return "#fef3c7";
-        return ["#fb7185", "#f43f5e", "#fef3c7", "#fda4af", "#fbbf24"][index % 5];
+        if (z.includes('mohandiseen') || z.includes('مهندس')) return "#fef3c7";
+        if (z.includes('hadayek') || z.includes('حدائق')) return "#fde68a";
+        if (z.includes('shobra') || z.includes('شبرا')) return "#f5d0a9";
+        return ["#fef3c7", "#fde68a", "#f5d0a9", "#f87171", "#fb7185"][index % 5];
       }
     }
 
@@ -2084,11 +2195,11 @@
       const label = document.getElementById('sv-multiselect-label');
       if (!label) return;
       if (currentRole === "supervisor") {
-        label.innerText = loggedInSupervisor;
+        label.innerText = `المشرف: ${loggedInSupervisor}`;
         return;
       }
       if (selectedManualSupervisorsSet.size === 0) {
-        label.innerText = 'كل المشرفين (S.V)';
+        label.innerText = 'فلتر المشرف (الكل)';
       } else if (selectedManualSupervisorsSet.size === 1) {
         label.innerText = Array.from(selectedManualSupervisorsSet)[0];
       } else {
@@ -2124,18 +2235,20 @@
     function populateSupervisorsMultiSelect() {
       const container = document.getElementById('sv-checkboxes-container');
       const actions = document.getElementById('sv-dropdown-actions');
+      const btn = document.querySelector('#sv-multiselect-box .multiselect-btn');
       if (!container) return;
       container.innerHTML = '';
       selectedManualSupervisorsSet.clear();
 
       if (currentRole === "supervisor") {
         if (actions) actions.classList.add('hidden');
+        if (btn) btn.classList.add('sv-locked-filter');
         selectedManualSupervisorsSet.add(loggedInSupervisor);
         const label = document.createElement('label');
         label.className = 'multiselect-item';
         label.innerHTML = `
           <input type="checkbox" value="${loggedInSupervisor}" checked disabled>
-          <span>${loggedInSupervisor}</span>
+          <span>${loggedInSupervisor} (بياناتك فقط)</span>
         `;
         container.appendChild(label);
         updateSvMultiselectLabel();
@@ -2143,20 +2256,9 @@
       }
 
       if (actions) actions.classList.remove('hidden');
+      if (btn) btn.classList.remove('sv-locked-filter');
 
-      const registeredNames = SUPERVISORS_DB.map(s => s.name);
-      const extraNames = [];
-      ridersData.forEach(r => {
-        const s = (r.supervisor || '').trim();
-        if (s && !registeredNames.includes(s) && !extraNames.includes(s)) {
-          extraNames.push(s);
-        }
-      });
-
-      let list = [...registeredNames, ...extraNames];
-      if (supervisorSortMode === 'alphabetical') {
-        list.sort((a,b) => a.localeCompare(b, 'ar'));
-      }
+      const list = getAllowedSupervisorNames();
 
       list.forEach(sv => {
         const label = document.createElement('label');
@@ -2284,26 +2386,17 @@
       const repSelect = document.getElementById('report-supervisor-select');
       if (!repSelect) return;
       if (currentRole === "supervisor") {
-        repSelect.innerHTML = `<option value="${loggedInSupervisor}">${loggedInSupervisor}</option>`;
+        repSelect.innerHTML = `<option value="${loggedInSupervisor}">${loggedInSupervisor} (بياناتك فقط)</option>`;
         repSelect.value = loggedInSupervisor;
+        repSelect.disabled = true;
+        repSelect.classList.add('sv-locked-filter');
         return;
       }
 
+      repSelect.disabled = false;
+      repSelect.classList.remove('sv-locked-filter');
       repSelect.innerHTML = '<option value="all">كل المشرفين</option>';
-      
-      const fixedNames = SUPERVISORS_DB.map(s => s.name);
-      const extraNames = [];
-      ridersData.forEach(r => {
-        const f = (r.feedback || '').trim();
-        if (f && f !== '-' && !fixedNames.includes(f) && !extraNames.includes(f)) {
-          extraNames.push(f);
-        }
-      });
-
-      let list = [...fixedNames, ...extraNames];
-      if (supervisorSortMode === 'alphabetical') {
-        list.sort((a,b) => a.localeCompare(b, 'ar'));
-      }
+      const list = getAllowedSupervisorNames();
 
       list.forEach(sv => {
         const opt = document.createElement('option');
@@ -2724,6 +2817,7 @@
         if (rawRows.length === 0) {
           genericSheetData = [];
           genericSheetHeaders = [];
+          populateGenericFilterDropdowns();
           spinner.innerText = "ℹ️ هذه الورقة فارغة أو لا توجد بها صفوف مسجلة حالياً في الشيت.";
           document.getElementById('generic-tab-count').innerText = "إجمالي السجلات: 0";
           return;
@@ -2848,32 +2942,19 @@
       const phoneInput = document.getElementById('gen-filter-phone');
       if (phoneInput) phoneInput.style.display = phoneKey ? 'inline-block' : 'none';
 
-      const svKey = findHeaderKey(['المشرف المسئول', 'المشرف', 'sv', 's.v', 'المشرف (s.v)']);
       const svSelect = document.getElementById('gen-filter-sv');
       if (svSelect) {
+        svSelect.style.display = 'inline-block';
         if (currentRole === "supervisor") {
-          svSelect.style.display = 'inline-block';
-          svSelect.innerHTML = `<option value="${loggedInSupervisor}">${loggedInSupervisor}</option>`;
+          svSelect.innerHTML = `<option value="${loggedInSupervisor}">${loggedInSupervisor} (بياناتك فقط)</option>`;
           svSelect.value = loggedInSupervisor;
-        } else if (!svKey) {
-          svSelect.style.display = 'none';
+          svSelect.disabled = true;
+          svSelect.classList.add('sv-locked-filter');
         } else {
-          svSelect.style.display = 'inline-block';
-          svSelect.innerHTML = '<option value="all">كل المشرفين</option>';
-          
-          const fixedNames = SUPERVISORS_DB.map(s => s.name);
-          const extraNames = [];
-          genericSheetData.forEach(r => {
-            const v = (r[svKey] || '').toString().trim();
-            if (v && v !== '-' && !fixedNames.includes(v) && !extraNames.includes(v)) {
-              extraNames.push(v);
-            }
-          });
-
-          let list = [...fixedNames, ...extraNames];
-          if (supervisorSortMode === 'alphabetical') {
-            list.sort((a,b) => a.localeCompare(b, 'ar'));
-          }
+          svSelect.disabled = false;
+          svSelect.classList.remove('sv-locked-filter');
+          svSelect.innerHTML = '<option value="all">فلتر المشرف: الكل</option>';
+          const list = getAllowedSupervisorNames();
 
           list.forEach(sv => {
             const opt = document.createElement('option');
@@ -3056,7 +3137,8 @@
         }
 
         const matchSv = (currentRole === "supervisor") || (svVal === 'all') ||
-                        (svKey && normalizeNameMatch(row[svKey]) === normalizeNameMatch(svVal));
+                        (svKey && normalizeNameMatch(row[svKey]) === normalizeNameMatch(svVal)) ||
+                        (!svKey && isGenericRowOwnedBySupervisor(row, genericSheetHeaders, svVal));
         const matchFb = (fbVal === 'all') || (fbKey && String(row[fbKey] || '').trim() === fbVal);
         const matchVeh = (vehVal === 'all') || (vehKey && String(row[vehKey] || '').trim() === vehVal);
 
