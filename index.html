@@ -841,7 +841,6 @@
       color: #1d4ed8;
     }
 
-    /* 4 خانات مكعبة للباسورد */
     .pin-boxes-wrapper {
       margin: 16px 0 8px 0;
     }
@@ -1043,13 +1042,6 @@
       gap: 12px;
     }
 
-    .hours-summary-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 12px;
-      margin-top: 12px;
-    }
-
     .stat-card {
       background: var(--bg-card);
       border: 1px solid var(--border-subtle);
@@ -1065,6 +1057,25 @@
       color: var(--text-main);
       margin-top: 4px;
       font-variant-numeric: tabular-nums;
+    }
+
+    .stat-sub-line {
+      margin-top: 6px;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stat-sub-pill {
+      background: var(--bg-inner);
+      border: 1px solid var(--border-subtle);
+      padding: 2px 8px;
+      border-radius: 6px;
+      color: var(--text-main);
     }
 
     .stat-label {
@@ -1095,7 +1106,7 @@
 
     .days-grid-for-zone {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
       gap: 16px;
       align-items: start;
     }
@@ -1117,6 +1128,8 @@
       justify-content: space-between;
       align-items: center;
       border-bottom: 1px solid var(--border-subtle);
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
     .zone-total-rate {
@@ -1134,7 +1147,7 @@
 
     .zone-table-container table td,
     .zone-table-container table th {
-      padding: 9px 12px;
+      padding: 9px 10px;
       font-size: 12.5px;
       text-align: center !important;
       font-variant-numeric: tabular-nums;
@@ -1902,27 +1915,16 @@
               <div class="stat-val" id="today-not-chosen">0</div>
             </div>
             <div class="stat-card" id="main-rate-card" style="border-right-color: var(--border-accent);">
-              <div class="stat-label" id="card-label-rate">Today: نسبة الإسناد (%)</div>
+              <div class="stat-label" id="card-label-rate">Today: نسبة الإسناد والساعات</div>
               <div class="stat-val" id="selected-day-rate">0%</div>
-            </div>
-          </div>
-
-          <div class="hours-summary-grid">
-            <div class="stat-card" style="border-right-color: #3b82f6;">
-              <div class="stat-label">⏱️ إجمالي الساعات المحجوزة اليوم</div>
-              <div class="stat-val" id="total-hours-today">0.00</div>
-            </div>
-            <div class="stat-card" style="border-right-color: #a855f7;">
-              <div class="stat-label">⏱️ إجمالي الساعات المحجوزة غداً</div>
-              <div class="stat-val" id="total-hours-tomorrow">0.00</div>
-            </div>
-            <div class="stat-card" style="border-right-color: #f59e0b;">
-              <div class="stat-label">⏱️ إجمالي الساعات المحجوزة بعد غد</div>
-              <div class="stat-val" id="total-hours-tomorrow-later">0.00</div>
-            </div>
-            <div class="stat-card" style="border-right-color: #10b981;">
-              <div class="stat-label" id="card-label-selected-hours">⏱️ إجمالي ساعات اليوم المختار</div>
-              <div class="stat-val" id="selected-day-hours">0.00</div>
+              <div class="stat-sub-line">
+                <span class="stat-sub-pill" id="selected-day-hours-pill">⏱️ ساعات اليوم المختار: 0.00</span>
+              </div>
+              <div class="stat-sub-line">
+                <span class="stat-sub-pill" id="summary-hours-today-pill">اليوم: 0.00</span>
+                <span class="stat-sub-pill" id="summary-hours-tomorrow-pill">الغد: 0.00</span>
+                <span class="stat-sub-pill" id="summary-hours-later-pill">بعد غد: 0.00</span>
+              </div>
             </div>
           </div>
         </div>
@@ -1932,8 +1934,8 @@
       <div id="admin-report-card" class="card hidden">
         <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border-subtle); padding-bottom: 12px; margin-bottom: 16px; flex-wrap: wrap; gap: 10px;">
           <div>
-            <h3 style="margin: 0; font-size: 15.5px; font-weight: 800; color: var(--text-main);">📊 توزيع وإسناد الزونات للأيام الـ 3 مجتمعة</h3>
-            <span style="font-size: 12px; color: var(--text-muted);">الهيدر يحسب الإسناد الصافي (بدون الاستثناءات)، ونهاية كل جدول تعرض الإجمالي العام</span>
+            <h3 style="margin: 0; font-size: 15.5px; font-weight: 800; color: var(--text-main);">📊 توزيع وإسناد الزونات والساعات للأيام الـ 3 مجتمعة</h3>
+            <span style="font-size: 12px; color: var(--text-muted);">الهيدر يحسب الإسناد الصافي والساعات (بدون الاستثناءات)، ونهاية كل جدول تعرض الإجمالي العام</span>
           </div>
           <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
             <button id="sort-mode-btn" class="btn-sort-toggle" onclick="toggleSupervisorSort()">
@@ -1999,7 +2001,7 @@
             <option value="NOT_CHOSEN_ONLY">NOT CHOSEN (أحمر)</option>
             <option value="NOT CHOSEN">NOT CHOSEN & NO_SHOW (غير مختار كلياً)</option>
             <option value="NO_SHOW">NO_SHOW (أحمر داكن)</option>
-            <option value="Suspended">Suspended (أحمر داكن)</option>
+            <option value="Suspended">Suspended (أمر داكن)</option>
           </select>
 
           <button class="btn btn-excel" onclick="exportToExcel()">📥 تصدير Excel</button>
@@ -2908,6 +2910,12 @@
       }
     }
 
+    function getDayHoursField(dayKey) {
+      if (dayKey === 'tomorrow') return 'hoursTomorrow';
+      if (dayKey === 'tomorrowLater') return 'hoursTomorrowLater';
+      return 'hoursToday';
+    }
+
     function updateStats(filteredData, selectedDayKey) {
       const dayNames = { today: "اليوم (Today)", tomorrow: "الغد (Tomorrow)", tomorrowLater: "الغد لاحقاً" };
       const dayTitle = dayNames[selectedDayKey] || "اليوم (Today)";
@@ -2955,28 +2963,25 @@
       const totalRate = total > 0 ? Math.round((published / total) * 100) : 0;
       const totalRateColor = getRateColor(totalRate);
 
+      const selHoursField = getDayHoursField(selectedDayKey);
+      const totalSelectedHours = selHoursField === 'hoursTomorrow'
+        ? sumHoursTomorrow
+        : (selHoursField === 'hoursTomorrowLater' ? sumHoursTomorrowLater : sumHoursToday);
+
       document.getElementById('card-label-total').innerText = currentRole === 'supervisor' ? `إجمالي طيارين (${loggedInSupervisor})` : 'إجمالي الطيارين';
       document.getElementById('total-riders').innerText = total;
       document.getElementById('today-published').innerText = published;
       document.getElementById('today-not-chosen').innerText = notChosen;
 
-      document.getElementById('total-hours-today').innerText = formatHoursTotal(sumHoursToday);
-      document.getElementById('total-hours-tomorrow').innerText = formatHoursTotal(sumHoursTomorrow);
-      document.getElementById('total-hours-tomorrow-later').innerText = formatHoursTotal(sumHoursTomorrowLater);
-
-      const selectedDayHoursMap = {
-        today: { label: "⏱️ إجمالي ساعات اليوم (Today)", val: sumHoursToday },
-        tomorrow: { label: "⏱️ إجمالي ساعات الغد (Tomorrow)", val: sumHoursTomorrow },
-        tomorrowLater: { label: "⏱️ إجمالي ساعات بعد غد (Tomorrow Later)", val: sumHoursTomorrowLater }
-      };
-      const selHoursInfo = selectedDayHoursMap[selectedDayKey] || selectedDayHoursMap.today;
-      document.getElementById('card-label-selected-hours').innerText = selHoursInfo.label;
-      document.getElementById('selected-day-hours').innerText = formatHoursTotal(selHoursInfo.val);
-      
       const totalRateEl = document.getElementById('selected-day-rate');
       totalRateEl.innerText = `${totalRate}%`;
       totalRateEl.style.color = totalRateColor;
       document.getElementById('main-rate-card').style.borderRightColor = totalRateColor;
+
+      document.getElementById('selected-day-hours-pill').innerText = `⏱️ ساعات ${dayTitle}: ${formatHoursTotal(totalSelectedHours)}`;
+      document.getElementById('summary-hours-today-pill').innerText = `اليوم: ${formatHoursTotal(sumHoursToday)}`;
+      document.getElementById('summary-hours-tomorrow-pill').innerText = `الغد: ${formatHoursTotal(sumHoursTomorrow)}`;
+      document.getElementById('summary-hours-later-pill').innerText = `بعد غد: ${formatHoursTotal(sumHoursTomorrowLater)}`;
 
       const zonesContainer = document.getElementById('zones-breakdown-stats');
       zonesContainer.innerHTML = '';
@@ -2986,6 +2991,9 @@
         const zRate = zData.total > 0 ? Math.round((zData.published / zData.total) * 100) : 0;
         const themeColor = getZoneColor(zoneName, index);
         const rateColor = getRateColor(zRate);
+        const zSelectedHours = selHoursField === 'hoursTomorrow'
+          ? zData.hoursTomorrow
+          : (selHoursField === 'hoursTomorrowLater' ? zData.hoursTomorrowLater : zData.hoursToday);
 
         const block = document.createElement('div');
         block.className = 'stats-section-block';
@@ -2998,12 +3006,18 @@
             <div class="stat-card" style="border-right-color: ${themeColor};"><div class="stat-label">إجمالي طيارين المنطقة</div><div class="stat-val" style="color: ${themeColor};">${zData.total}</div></div>
             <div class="stat-card" style="border-right-color: #22c55e;"><div class="stat-label">المقبول (PUBLISHED & EVALUATED)</div><div class="stat-val" style="color: ${getRateColor(100)};">${zData.published}</div></div>
             <div class="stat-card" style="border-right-color: #ef4444;"><div class="stat-label">غير مختار (NOT CHOSEN & NO_SHOW)</div><div class="stat-val" style="color: ${getRateColor(0)};">${zData.notChosen}</div></div>
-            <div class="stat-card" style="border-right-color: ${rateColor};"><div class="stat-label">نسبة إسناد المنطقة (%)</div><div class="stat-val" style="color: ${rateColor};">${zRate}%</div></div>
-          </div>
-          <div class="hours-summary-grid">
-            <div class="stat-card" style="border-right-color: #3b82f6;"><div class="stat-label">ساعات اليوم بالمنطقة</div><div class="stat-val">${formatHoursTotal(zData.hoursToday)}</div></div>
-            <div class="stat-card" style="border-right-color: #a855f7;"><div class="stat-label">ساعات الغد بالمنطقة</div><div class="stat-val">${formatHoursTotal(zData.hoursTomorrow)}</div></div>
-            <div class="stat-card" style="border-right-color: #f59e0b;"><div class="stat-label">ساعات بعد غد بالمنطقة</div><div class="stat-val">${formatHoursTotal(zData.hoursTomorrowLater)}</div></div>
+            <div class="stat-card" style="border-right-color: ${rateColor};">
+              <div class="stat-label">نسبة إسناد المنطقة والساعات</div>
+              <div class="stat-val" style="color: ${rateColor};">${zRate}%</div>
+              <div class="stat-sub-line">
+                <span class="stat-sub-pill">⏱️ ${dayTitle}: ${formatHoursTotal(zSelectedHours)}</span>
+              </div>
+              <div class="stat-sub-line">
+                <span class="stat-sub-pill">اليوم: ${formatHoursTotal(zData.hoursToday)}</span>
+                <span class="stat-sub-pill">الغد: ${formatHoursTotal(zData.hoursTomorrow)}</span>
+                <span class="stat-sub-pill">بعد غد: ${formatHoursTotal(zData.hoursTomorrowLater)}</span>
+              </div>
+            </div>
           </div>
         `;
         zonesContainer.appendChild(block);
@@ -3013,8 +3027,11 @@
     function buildSingleDayCard(dayKey, dayTitle, zoneName, zoneThemeColor, selectedSupervisor) {
       let totalAssignedNet = 0;
       let totalTargetNet = 0;
+      let totalHoursNet = 0;
       let grandTotalAssigned = 0;
       let grandTotalTarget = 0;
+      let grandTotalHours = 0;
+      const hoursField = getDayHoursField(dayKey);
       const svMap = {};
 
       const scoped = getScopedRidersData();
@@ -3029,21 +3046,25 @@
 
         const isPublished = isStatusPublished(r[dayKey]);
         const isExcluded = isExcludedFeedback(labelName);
+        const rowHours = parseHoursValue(r[hoursField]);
 
         if (selectedSupervisor === 'all' || normalizeNameMatch(labelName) === normalizeNameMatch(selectedSupervisor)) {
           if (!svMap[labelName]) {
-            svMap[labelName] = { name: labelName, published: 0, total: 0, isExcluded: isExcluded };
+            svMap[labelName] = { name: labelName, published: 0, total: 0, hours: 0, isExcluded: isExcluded };
           }
 
           if (isPublished) svMap[labelName].published += 1;
           svMap[labelName].total += 1;
+          svMap[labelName].hours += rowHours;
 
           if (!isExcluded) {
             totalTargetNet += 1;
+            totalHoursNet += rowHours;
             if (isPublished) totalAssignedNet += 1;
           }
 
           grandTotalTarget += 1;
+          grandTotalHours += rowHours;
           if (isPublished) grandTotalAssigned += 1;
         }
       });
@@ -3078,6 +3099,7 @@
         rowsHtml += `
           <tr>
             <td style="text-align: center !important; font-weight: 800; color: ${getRateColor(rate)};">${rate}%</td>
+            <td style="text-align: center !important; font-weight: 800; color: var(--text-main);">${formatHoursTotal(sv.hours)}</td>
             <td style="text-align: center !important; color: var(--text-muted); font-weight: 700;">${sv.total}</td>
             <td style="text-align: center !important; font-weight: 800; color: ${zoneThemeColor};">${sv.published}</td>
             <td style="text-align: center !important; font-weight: 800;" class="copyable" onclick="copyToClipboard('${sv.name}', event)">${renderSupervisorNameCell(sv.name)}</td>
@@ -3086,7 +3108,7 @@
       });
 
       if (svList.length === 0) {
-        rowsHtml = '<tr><td colspan="4" style="text-align:center; color:var(--text-muted); padding:15px;">لا توجد بيانات مسجلة.</td></tr>';
+        rowsHtml = '<tr><td colspan="5" style="text-align:center; color:var(--text-muted); padding:15px;">لا توجد بيانات مسجلة.</td></tr>';
       }
 
       const card = document.createElement('div');
@@ -3098,18 +3120,20 @@
           <div style="font-weight: 800; font-size: 13.5px; color: ${zoneThemeColor};">
             📅 ${dayTitle}
           </div>
-          <div style="display: flex; align-items: center; gap: 8px;">
+          <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
             <span style="font-size: 12px; color: var(--text-muted); font-weight: 700;">${totalAssignedNet} / ${totalTargetNet}</span>
             <span class="zone-total-rate" style="color: ${overallNetColor}; border: 1px solid ${overallNetColor}60; background: var(--bg-card);">${overallNetRate}%</span>
+            <span class="zone-total-rate" style="color: var(--text-main); border: 1px solid var(--border-subtle); background: var(--bg-card);">⏱️ ${formatHoursTotal(totalHoursNet)}</span>
           </div>
         </div>
         <div class="zone-table-container">
           <table>
             <thead>
               <tr>
-                <th style="width: 55px;">%</th>
-                <th style="width: 65px;">Target</th>
-                <th style="width: 65px; color: ${zoneThemeColor};">مجدول</th>
+                <th style="width: 52px;">%</th>
+                <th style="width: 68px;">ساعات</th>
+                <th style="width: 60px;">Target</th>
+                <th style="width: 60px; color: ${zoneThemeColor};">مجدول</th>
                 <th>المكتب / المشرف</th>
               </tr>
             </thead>
@@ -3117,6 +3141,7 @@
             <tfoot>
               <tr class="table-total-row">
                 <td style="text-align: center !important; color: ${getRateColor(grandRate)} !important; font-weight: 900 !important; font-size: 13px;">${grandRate}%</td>
+                <td style="text-align: center !important; font-weight: 900 !important;">${formatHoursTotal(grandTotalHours)}</td>
                 <td style="text-align: center !important; font-weight: 900 !important;">${grandTotalTarget}</td>
                 <td style="text-align: center !important; color: ${zoneThemeColor} !important; font-weight: 900 !important;">${grandTotalAssigned}</td>
                 <td style="text-align: center !important; font-weight: 900 !important;">الإجمالي العام</td>
@@ -3172,7 +3197,7 @@
             <span style="font-size: 16px; font-weight: 900; color: ${zoneThemeColor};">منطقة: ${zoneName}</span>
           </div>
           <span style="font-size: 11.5px; color: var(--text-muted); font-weight: 700;">
-            إسناد الأيام الـ 3 مجتمعة (${supervisorSortMode === 'fixed' ? 'الترتيب المعتمد' : 'الترتيب الأبجدي'})
+            إسناد وساعات الأيام الـ 3 مجتمعة (${supervisorSortMode === 'fixed' ? 'الترتيب المعتمد' : 'الترتيب الأبجدي'})
           </span>
         `;
         zoneBlock.appendChild(headerEl);
