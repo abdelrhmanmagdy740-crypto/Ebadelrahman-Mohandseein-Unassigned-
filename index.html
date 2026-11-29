@@ -703,6 +703,15 @@
       color: #1d4ed8;
     }
 
+    .active-sheet-val {
+      color: #ffffff;
+      font-weight: 900;
+    }
+
+    html[data-theme="light"] .active-sheet-val {
+      color: #0f172a;
+    }
+
     .container {
       width: 98%;
       max-width: 1800px;
@@ -719,9 +728,10 @@
       box-shadow: var(--card-shadow);
     }
 
+    /* شاشات تسجيل الدخول والاختيار الافتتاحي */
     .auth-wrapper {
-      max-width: 450px;
-      margin: 40px auto;
+      max-width: 480px;
+      margin: 36px auto;
       background: var(--bg-card);
       border: 2px solid var(--border-accent);
       border-radius: 20px;
@@ -740,10 +750,17 @@
     }
 
     .auth-title {
-      margin: 0 0 8px 0;
+      margin: 0 0 6px 0;
       font-size: 23px;
       font-weight: 900;
       color: var(--text-main);
+    }
+
+    .auth-subtitle {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin: 0 0 10px 0;
+      font-weight: 700;
     }
 
     .signature-text {
@@ -751,7 +768,7 @@
       color: #fef3c7;
       font-family: 'Caveat', cursive, sans-serif;
       font-size: 21px;
-      margin-bottom: 22px;
+      margin-bottom: 20px;
       direction: ltr;
       font-weight: 700;
       display: block;
@@ -759,6 +776,109 @@
 
     html[data-theme="light"] .signature-text {
       color: #1d4ed8;
+    }
+
+    .role-choice-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-top: 10px;
+    }
+
+    .role-choice-card {
+      background: var(--bg-inner);
+      border: 2px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 18px 20px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      text-align: right;
+      color: var(--text-main);
+      width: 100%;
+    }
+
+    .role-choice-card:hover {
+      border-color: #fef3c7;
+      background: linear-gradient(90deg, rgba(159, 18, 57, 0.45) 0%, var(--bg-inner) 100%);
+      transform: translateY(-2px);
+    }
+
+    html[data-theme="light"] .role-choice-card:hover {
+      border-color: #1d4ed8;
+      background: linear-gradient(90deg, #dbeafe 0%, #f8fafc 100%);
+    }
+
+    .role-choice-title {
+      display: block;
+      font-size: 17px;
+      font-weight: 900;
+      direction: ltr;
+      text-align: right;
+      color: #ffffff;
+    }
+
+    html[data-theme="light"] .role-choice-title {
+      color: #1d4ed8;
+    }
+
+    .role-choice-desc {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    .role-choice-arrow {
+      font-size: 18px;
+      font-weight: 900;
+      color: #fef3c7;
+    }
+
+    html[data-theme="light"] .role-choice-arrow {
+      color: #1d4ed8;
+    }
+
+    /* 4 خانات مكعبة للباسورد */
+    .pin-boxes-wrapper {
+      margin: 16px 0 8px 0;
+    }
+
+    .pin-boxes-grid {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      direction: ltr;
+      margin-top: 10px;
+    }
+
+    .pin-cube-input {
+      width: 56px;
+      height: 60px;
+      border-radius: 12px;
+      background: var(--input-bg);
+      border: 2px solid var(--border-subtle);
+      color: var(--text-main);
+      font-size: 24px;
+      font-weight: 900;
+      text-align: center;
+      outline: none;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+    }
+
+    .pin-cube-input:focus {
+      border-color: #fef3c7;
+      transform: scale(1.05);
+    }
+
+    html[data-theme="light"] .pin-cube-input:focus {
+      border-color: #1d4ed8;
+    }
+
+    .pin-cube-input.filled {
+      border-color: var(--border-accent);
     }
 
     .form-group {
@@ -813,6 +933,9 @@
     .switch-link {
       text-align: center;
       margin-top: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
     }
 
     .switch-link a {
@@ -1191,7 +1314,7 @@
 
     html[data-theme="light"] th {
       background: linear-gradient(180deg, #e2e8f0 0%, #cbd5e1 100%) !important;
-      color: #1e293b !important;
+      color: #0f172a !important;
     }
 
     td {
@@ -1374,6 +1497,7 @@
       .hub-main-title-ar { font-size: 18px; }
       .navbar { padding: 10px 14px; }
       .card { padding: 14px; }
+      .pin-cube-input { width: 48px; height: 54px; font-size: 21px; }
     }
   </style>
 </head>
@@ -1388,7 +1512,7 @@
     <button class="skip-intro-btn" onclick="forceHideIntro()">تخطي الشعار الافتتاحي ✕</button>
   </div>
 
-  <div id="copy-toast">📋 تم النسخ: <span id="toast-text" style="color: #fef3c7;"></span></div>
+  <div id="copy-toast">📋 تم النسخ: <span id="toast-text" style="color: var(--orange-accent);"></span></div>
 
   <header class="navbar">
     <div class="brand-box">
@@ -1525,7 +1649,7 @@
 
     <div class="current-active-badge">
       <span>الصفحة الحالية:</span>
-      <span id="active-sheet-indicator" style="color: #ffffff;">Form Unassigned Mohandssein</span>
+      <span id="active-sheet-indicator" class="active-sheet-val">Form Unassigned Mohandssein</span>
     </div>
   </nav>
 
@@ -1673,37 +1797,80 @@
   </div>
 
   <div class="container">
-    <div id="office-login-box" class="auth-wrapper">
+    <!-- الواجهة الافتتاحية لاختيار نوع الدخول بعد اللوجو -->
+    <div id="role-gateway-box" class="auth-wrapper">
       <img class="login-brand-logo" src="logo.png" alt="Logo">
-      <h2 class="auth-title">تسجيل دخول المشرفين</h2>
+      <h2 class="auth-title">بوابة تسجيل الدخول</h2>
+      <p class="auth-subtitle">اختر طريقة الدخول المناسبة للمتابعة</p>
+      <span class="signature-text">With regards : Engineer Abd el-rahman Magdy Khalil</span>
+
+      <div class="role-choice-grid">
+        <button type="button" class="role-choice-card" onclick="openSupervisorGate()">
+          <div>
+            <span class="role-choice-title">Supervisor rider's</span>
+            <span class="role-choice-desc">دخول المشرفين (اختيار الاسم + باسورد من 4 خانات مكعبة)</span>
+          </div>
+          <span class="role-choice-arrow">◀</span>
+        </button>
+
+        <button type="button" class="role-choice-card" onclick="openAreaManagerGate()">
+          <div>
+            <span class="role-choice-title">Mohandissen Area Manger</span>
+            <span class="role-choice-desc">دخول م / عبدالرحمن مجدي (إدارة كاملة لكل المناطق)</span>
+          </div>
+          <span class="role-choice-arrow">◀</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- شاشة دخول Supervisor rider's -->
+    <div id="office-login-box" class="auth-wrapper hidden">
+      <img class="login-brand-logo" src="logo.png" alt="Logo">
+      <h2 class="auth-title" style="direction: ltr;">Supervisor rider's</h2>
       <span class="signature-text">With regards : Engineer Abd el-rahman Magdy Khalil</span>
       
       <div class="form-group">
         <label>① اختار اسم المشرف</label>
-        <select id="supervisor-user-select" class="custom-login-field"></select>
+        <select id="supervisor-user-select" class="custom-login-field" onchange="onSupervisorSelectChange()"></select>
       </div>
 
-      <div class="form-group">
-        <label>② أدخل الباسورد الخاص بك</label>
-        <input type="password" id="supervisor-pass" class="custom-pass-input" placeholder="••••••••">
+      <div id="supervisor-pin-section" class="pin-boxes-wrapper hidden">
+        <label style="display: block; text-align: center; font-size: 13px; font-weight: 800; color: var(--text-main);">
+          ② أدخل الباسورد في الـ 4 خانات المكعبة
+        </label>
+        <div class="pin-boxes-grid" id="supervisor-pin-boxes">
+          <input type="password" inputmode="numeric" maxlength="1" class="pin-cube-input" data-pin-idx="0" autocomplete="off">
+          <input type="password" inputmode="numeric" maxlength="1" class="pin-cube-input" data-pin-idx="1" autocomplete="off">
+          <input type="password" inputmode="numeric" maxlength="1" class="pin-cube-input" data-pin-idx="2" autocomplete="off">
+          <input type="password" inputmode="numeric" maxlength="1" class="pin-cube-input" data-pin-idx="3" autocomplete="off">
+        </div>
+        <button type="button" class="btn-login-action" style="margin-top: 16px;" onclick="loginSupervisor()">تسجيل الدخول</button>
       </div>
 
-      <button class="btn-login-action" onclick="loginSupervisor()">تسجيل الدخول</button>
-      <div class="switch-link"><a onclick="showAdminLogin()">⚙ دخول المهندس / عبدالرحمن مجدي خليل</a></div>
+      <div class="switch-link">
+        <a onclick="openAreaManagerGate()">⚙ دخول Mohandissen Area Manger (م / عبدالرحمن مجدي)</a>
+        <a onclick="showRoleGateway()">← رجوع لاختيار نوع الدخول</a>
+      </div>
     </div>
 
+    <!-- شاشة دخول Mohandissen Area Manger -->
     <div id="admin-login-box" class="auth-wrapper hidden">
       <img class="login-brand-logo" src="logo.png" alt="Logo">
-      <h2 class="auth-title" style="direction: ltr; font-size: 20px;">Engineer Abdulrahman Magdy's Login Panel</h2>
-      <p style="text-align: center; color: var(--text-muted); font-size: 13px; margin-bottom: 22px;">لوحة الإدارة والتحكم الشامل لكافة المناطق والمشرفين</p>
+      <h2 class="auth-title" style="direction: ltr; font-size: 20px;">Mohandissen Area Manger</h2>
+      <p style="text-align: center; color: var(--text-muted); font-size: 13px; margin-bottom: 18px; font-weight: 700;">
+        م / عبدالرحمن مجدي — لوحة الإدارة والتحكم الشامل
+      </p>
 
       <div class="form-group">
         <label>باسورد المسؤول</label>
-        <input type="password" id="admin-pass" class="custom-pass-input" placeholder="أدخل باسورد الإدارة...">
+        <input type="password" id="admin-pass" class="custom-pass-input" placeholder="أدخل باسورد الإدارة..." onkeydown="if(event.key==='Enter') loginAdmin()">
       </div>
 
       <button class="btn-login-action" onclick="loginAdmin()">دخول</button>
-      <div class="switch-link"><a onclick="showOfficeLogin()">← رجوع لتسجيل دخول المشرفين</a></div>
+      <div class="switch-link">
+        <a onclick="openSupervisorGate()">← رجوع لدخول Supervisor rider's</a>
+        <a onclick="showRoleGateway()">🏠 رجوع لواجهة الاختيار الرئيسية</a>
+      </div>
     </div>
 
     <!-- ================== 1. تبويب الإسناد (Form Unassigned Mohandssein | 14 عمود A:N) ================== -->
@@ -1712,7 +1879,7 @@
         <div class="stats-section-block">
           <div class="stats-block-header">
             <div class="zone-title-tag"><span>🌐</span><span id="stats-header-scope">إحصائيات المناديب المسندين</span></div>
-            <span id="selected-day-badge" style="font-size: 12px; color: #fef3c7; font-weight: bold;">اليوم (Today)</span>
+            <span id="selected-day-badge" style="font-size: 12px; color: var(--orange-accent); font-weight: bold;">اليوم (Today)</span>
           </div>
           <div class="stats-grid">
             <div class="stat-card" style="border-right-color: var(--border-accent);">
@@ -1935,6 +2102,10 @@
 
     let supervisorSortMode = 'fixed';
 
+    function isLightTheme() {
+      return document.documentElement.getAttribute('data-theme') === 'light';
+    }
+
     function normalizeNameMatch(str) {
       return (str || '')
         .toString()
@@ -1980,8 +2151,14 @@
         if (icon) icon.innerText = '☀️';
         if (label) label.innerText = 'نهاري';
       }
-      if (activeSheetTab === ASSIGNED_SHEET_NAME && currentRole === 'admin' && ridersData.length > 0) {
-        renderSupervisorReport();
+      if (activeSheetTab === ASSIGNED_SHEET_NAME) {
+        if (ridersData.length > 0) renderTable();
+        if (currentRole === 'admin' && ridersData.length > 0) renderSupervisorReport();
+      } else if (activeSheetTab && genericSheetData.length > 0) {
+        const meta = SHEET_BILINGUAL_META[activeSheetTab] || { en: activeSheetTab, ar: "", range: "" };
+        const accentHex = theme === 'light' ? '#1d4ed8' : '#fef3c7';
+        document.getElementById('generic-tab-title').innerHTML = `<span>${meta.en}</span> <span style="font-size: 13px; color: ${accentHex}; font-weight: 800;">— ${meta.ar} (${meta.range})</span>`;
+        renderGenericTable(getFilteredGenericRows());
       }
     }
 
@@ -1993,13 +2170,112 @@
     function initSupervisorLoginDropdown() {
       const select = document.getElementById('supervisor-user-select');
       if (!select) return;
-      select.innerHTML = '<option value="" disabled selected>-- اختر اسم المشرف للدخول --</option>';
+      select.innerHTML = '<option value="" disabled selected>-- اختر اسم المشرف --</option>';
       SUPERVISORS_DB.forEach(u => {
         const opt = document.createElement('option');
         opt.value = u.name;
         opt.innerText = u.name;
         select.appendChild(opt);
       });
+    }
+
+    function getPinInputs() {
+      return Array.from(document.querySelectorAll('#supervisor-pin-boxes .pin-cube-input'));
+    }
+
+    function clearPinBoxes(focusFirst = false) {
+      const inputs = getPinInputs();
+      inputs.forEach(inp => {
+        inp.value = '';
+        inp.classList.remove('filled');
+      });
+      if (focusFirst && inputs[0]) {
+        setTimeout(() => inputs[0].focus(), 50);
+      }
+    }
+
+    function getPinCodeValue() {
+      return getPinInputs().map(inp => inp.value.trim()).join('');
+    }
+
+    function initPinBoxesEvents() {
+      const inputs = getPinInputs();
+      inputs.forEach((inp, idx) => {
+        inp.addEventListener('input', () => {
+          inp.value = inp.value.replace(/\s+/g, '').slice(-1);
+          inp.classList.toggle('filled', inp.value.length > 0);
+          if (inp.value.length === 1 && idx < inputs.length - 1) {
+            inputs[idx + 1].focus();
+          }
+        });
+
+        inp.addEventListener('keydown', (e) => {
+          if (e.key === 'Backspace' && !inp.value && idx > 0) {
+            inputs[idx - 1].focus();
+            inputs[idx - 1].value = '';
+            inputs[idx - 1].classList.remove('filled');
+          } else if (e.key === 'ArrowLeft' && idx > 0) {
+            inputs[idx - 1].focus();
+          } else if (e.key === 'ArrowRight' && idx < inputs.length - 1) {
+            inputs[idx + 1].focus();
+          } else if (e.key === 'Enter') {
+            loginSupervisor();
+          }
+        });
+
+        inp.addEventListener('paste', (e) => {
+          e.preventDefault();
+          const pasted = (e.clipboardData || window.clipboardData).getData('text').replace(/\s+/g, '').slice(0, 4);
+          if (!pasted) return;
+          pasted.split('').forEach((ch, i) => {
+            if (inputs[i]) {
+              inputs[i].value = ch;
+              inputs[i].classList.add('filled');
+            }
+          });
+          const nextIdx = Math.min(pasted.length, inputs.length - 1);
+          if (inputs[nextIdx]) inputs[nextIdx].focus();
+        });
+      });
+    }
+
+    function onSupervisorSelectChange() {
+      const selectedSv = document.getElementById('supervisor-user-select').value;
+      const pinSection = document.getElementById('supervisor-pin-section');
+      if (selectedSv) {
+        pinSection.classList.remove('hidden');
+        clearPinBoxes(true);
+      } else {
+        pinSection.classList.add('hidden');
+        clearPinBoxes(false);
+      }
+    }
+
+    function showRoleGateway() {
+      document.getElementById('office-login-box').classList.add('hidden');
+      document.getElementById('admin-login-box').classList.add('hidden');
+      document.getElementById('role-gateway-box').classList.remove('hidden');
+    }
+
+    function openSupervisorGate() {
+      document.getElementById('role-gateway-box').classList.add('hidden');
+      document.getElementById('admin-login-box').classList.add('hidden');
+      document.getElementById('office-login-box').classList.remove('hidden');
+      const select = document.getElementById('supervisor-user-select');
+      if (select && !select.value) {
+        document.getElementById('supervisor-pin-section').classList.add('hidden');
+      }
+      clearPinBoxes(false);
+    }
+
+    function openAreaManagerGate() {
+      document.getElementById('role-gateway-box').classList.add('hidden');
+      document.getElementById('office-login-box').classList.add('hidden');
+      document.getElementById('admin-login-box').classList.remove('hidden');
+      setTimeout(() => {
+        const adminInp = document.getElementById('admin-pass');
+        if (adminInp) adminInp.focus();
+      }, 60);
     }
 
     function copyToClipboard(text, event) {
@@ -2017,20 +2293,11 @@
       });
     }
 
-    function showAdminLogin() {
-      document.getElementById('office-login-box').classList.add('hidden');
-      document.getElementById('admin-login-box').classList.remove('hidden');
-    }
-
-    function showOfficeLogin() {
-      document.getElementById('admin-login-box').classList.add('hidden');
-      document.getElementById('office-login-box').classList.remove('hidden');
-    }
-
     function loginSupervisor() {
       const selectedSv = document.getElementById('supervisor-user-select').value;
-      const pass = document.getElementById('supervisor-pass').value.trim();
+      const pass = getPinCodeValue();
       if (!selectedSv) return alert("برجاء اختيار اسم المشرف أولاً.");
+      if (pass.length < 4) return alert("برجاء إدخال الباسورد كاملاً في الـ 4 خانات المكعبة.");
       const userObj = SUPERVISORS_DB.find(u => u.name === selectedSv);
       if (userObj && userObj.pass === pass) {
         currentRole = "supervisor";
@@ -2039,6 +2306,7 @@
         enterDashboard(`المشرف: ${selectedSv}`);
       } else {
         alert("كلمة المرور غير صحيحة الخاصة بهذا المشرف!");
+        clearPinBoxes(true);
       }
     }
 
@@ -2063,6 +2331,7 @@
     }
 
     function enterDashboard(title) {
+      document.getElementById('role-gateway-box').classList.add('hidden');
       document.getElementById('office-login-box').classList.add('hidden');
       document.getElementById('admin-login-box').classList.add('hidden');
       document.getElementById('user-pill').classList.remove('hidden');
@@ -2102,9 +2371,11 @@
       document.getElementById('view-manual-assigned').classList.add('hidden');
       document.getElementById('view-generic-portal').classList.add('hidden');
       document.getElementById('user-pill').classList.add('hidden');
-      document.getElementById('supervisor-pass').value = '';
+      document.getElementById('supervisor-user-select').value = '';
+      document.getElementById('supervisor-pin-section').classList.add('hidden');
+      clearPinBoxes(false);
       document.getElementById('admin-pass').value = '';
-      showOfficeLogin();
+      showRoleGateway();
     }
 
     function openPortalHub() {
@@ -2166,7 +2437,7 @@
       } else {
         document.getElementById('view-manual-assigned').classList.add('hidden');
         document.getElementById('view-generic-portal').classList.remove('hidden');
-        const accentHex = document.documentElement.getAttribute('data-theme') === 'light' ? '#1d4ed8' : '#fef3c7';
+        const accentHex = isLightTheme() ? '#1d4ed8' : '#fef3c7';
         document.getElementById('generic-tab-title').innerHTML = `<span>${meta.en}</span> <span style="font-size: 13px; color: ${accentHex}; font-weight: 800;">— ${meta.ar} (${meta.range})</span>`;
         document.getElementById('generic-search-box').value = '';
         fetchGenericSheetData(sheetName);
@@ -2302,13 +2573,12 @@
     }
 
     function getZoneColor(zoneName, index) {
-      const currentTheme = document.documentElement.getAttribute('data-theme') || 'dark';
       const z = (zoneName || '').toLowerCase();
-      if (currentTheme === 'light') {
+      if (isLightTheme()) {
         if (z.includes('mohandiseen') || z.includes('مهندس')) return "#1d4ed8";
-        if (z.includes('hadayek') || z.includes('حدائق')) return "#2563eb";
-        if (z.includes('shobra') || z.includes('شبرا')) return "#334155";
-        return ["#1d4ed8", "#2563eb", "#334155", "#1e40af", "#475569"][index % 5];
+        if (z.includes('hadayek') || z.includes('حدائق')) return "#1e40af";
+        if (z.includes('shobra') || z.includes('شبرا')) return "#0f172a";
+        return ["#1d4ed8", "#1e40af", "#0f172a", "#2563eb", "#334155"][index % 5];
       } else {
         if (z.includes('mohandiseen') || z.includes('مهندس')) return "#fef3c7";
         if (z.includes('hadayek') || z.includes('حدائق')) return "#fde68a";
@@ -2318,9 +2588,9 @@
     }
 
     function getRateColor(rate) {
-      if (rate > 80) return "#22c55e";
-      if (rate >= 70 && rate <= 80) return "#eab308";
-      return "#ef4444";
+      if (rate > 80) return isLightTheme() ? "#15803d" : "#22c55e";
+      if (rate >= 70 && rate <= 80) return isLightTheme() ? "#b45309" : "#eab308";
+      return isLightTheme() ? "#b91c1c" : "#ef4444";
     }
 
     function getBadgeClass(val) {
@@ -2341,7 +2611,8 @@
           clean.includes('غياب')) {
         return `<span class="badge-yesterday-absence">${raw}</span>`;
       }
-      return raw || '-';
+      const textCol = isLightTheme() ? '#0f172a' : '#ffffff';
+      return `<span style="color:${textCol}; font-weight:700;">${raw || '-'}</span>`;
     }
 
     function renderFeedbackCell(fb) {
@@ -2351,16 +2622,19 @@
       if (lower.includes('holiday')) return `<span class="badge-fb-danger-red">${cleanFb}</span>`;
       if (lower.includes('remove') || lower.includes('s.p')) return `<span class="badge-fb-danger-red">${cleanFb}</span>`;
       if (lower.includes('day by day') || lower === 'day') return `<span class="badge-fb-day-green">${cleanFb}</span>`;
-      return `<span style="color: #fef3c7; font-size: 12.5px; font-weight: 800;">${cleanFb}</span>`;
+      const fbCol = isLightTheme() ? '#1d4ed8' : '#fef3c7';
+      return `<span style="color: ${fbCol}; font-size: 12.5px; font-weight: 800;">${cleanFb}</span>`;
     }
 
     function renderSupervisorNameCell(name) {
       const clean = (name || '').trim();
+      if (!clean || clean === '-') return '-';
       const lower = clean.toLowerCase();
       if (lower.includes('holiday')) return `<span class="badge-fb-danger-red">${clean}</span>`;
       if (lower.includes('remove') || lower.includes('s.p')) return `<span class="badge-fb-danger-red">${clean}</span>`;
       if (lower.includes('day by day') || lower === 'day') return `<span class="badge-fb-day-green">${clean}</span>`;
-      return `<span style="color: #ffffff; font-weight: 800;">${clean}</span>`;
+      const nameColor = isLightTheme() ? '#0f172a' : '#ffffff';
+      return `<span style="color: ${nameColor}; font-weight: 800;">${clean}</span>`;
     }
 
     function toggleSvDropdown() {
@@ -2599,7 +2873,9 @@
     function updateStats(filteredData, selectedDayKey) {
       const dayNames = { today: "اليوم (Today)", tomorrow: "الغد (Tomorrow)", tomorrowLater: "الغد لاحقاً" };
       const dayTitle = dayNames[selectedDayKey] || "اليوم (Today)";
-      document.getElementById('selected-day-badge').innerText = dayTitle;
+      const badgeEl = document.getElementById('selected-day-badge');
+      badgeEl.innerText = dayTitle;
+      badgeEl.style.color = isLightTheme() ? "#1d4ed8" : "#fef3c7";
 
       const total = filteredData.length;
       let published = 0, notChosen = 0;
@@ -2645,8 +2921,8 @@
           </div>
           <div class="stats-grid">
             <div class="stat-card" style="border-right-color: ${themeColor};"><div class="stat-label">إجمالي طيارين المنطقة</div><div class="stat-val" style="color: ${themeColor};">${zData.total}</div></div>
-            <div class="stat-card" style="border-right-color: #22c55e;"><div class="stat-label">المقبول (PUBLISHED & EVALUATED)</div><div class="stat-val" style="color: #22c55e;">${zData.published}</div></div>
-            <div class="stat-card" style="border-right-color: #ef4444;"><div class="stat-label">غير مختار (NOT CHOSEN & NO_SHOW)</div><div class="stat-val" style="color: #ef4444;">${zData.notChosen}</div></div>
+            <div class="stat-card" style="border-right-color: #22c55e;"><div class="stat-label">المقبول (PUBLISHED & EVALUATED)</div><div class="stat-val" style="color: ${getRateColor(100)};">${zData.published}</div></div>
+            <div class="stat-card" style="border-right-color: #ef4444;"><div class="stat-label">غير مختار (NOT CHOSEN & NO_SHOW)</div><div class="stat-val" style="color: ${getRateColor(0)};">${zData.notChosen}</div></div>
             <div class="stat-card" style="border-right-color: ${rateColor};"><div class="stat-label">نسبة إسناد المنطقة (%)</div><div class="stat-val" style="color: ${rateColor};">${zRate}%</div></div>
           </div>
         `;
@@ -2721,10 +2997,10 @@
         const rate = sv.total > 0 ? Math.round((sv.published / sv.total) * 100) : 0;
         rowsHtml += `
           <tr>
-            <td style="text-align: center !important; font-weight: bold; color: ${getRateColor(rate)};">${rate}%</td>
-            <td style="text-align: center !important; color: var(--text-muted);">${sv.total}</td>
-            <td style="text-align: center !important; font-weight: bold; color: ${zoneThemeColor};">${sv.published}</td>
-            <td style="text-align: center !important; font-weight: 600;" class="copyable" onclick="copyToClipboard('${sv.name}', event)">${renderSupervisorNameCell(sv.name)}</td>
+            <td style="text-align: center !important; font-weight: 800; color: ${getRateColor(rate)};">${rate}%</td>
+            <td style="text-align: center !important; color: var(--text-muted); font-weight: 700;">${sv.total}</td>
+            <td style="text-align: center !important; font-weight: 800; color: ${zoneThemeColor};">${sv.published}</td>
+            <td style="text-align: center !important; font-weight: 800;" class="copyable" onclick="copyToClipboard('${sv.name}', event)">${renderSupervisorNameCell(sv.name)}</td>
           </tr>
         `;
       });
@@ -2744,7 +3020,7 @@
           </div>
           <div style="display: flex; align-items: center; gap: 8px;">
             <span style="font-size: 12px; color: var(--text-muted); font-weight: 700;">${totalAssignedNet} / ${totalTargetNet}</span>
-            <span class="zone-total-rate" style="color: ${overallNetColor}; border: 1px solid ${overallNetColor}40; background: var(--bg-inner);">${overallNetRate}%</span>
+            <span class="zone-total-rate" style="color: ${overallNetColor}; border: 1px solid ${overallNetColor}40; background: var(--bg-card);">${overallNetRate}%</span>
           </div>
         </div>
         <div class="zone-table-container">
@@ -2884,13 +3160,14 @@
       tbody.innerHTML = '';
       const selectedDay = document.getElementById('main-day-filter').value;
       const filtered = getFilteredRiders();
+      const idColor = isLightTheme() ? '#1d4ed8' : '#fef3c7';
 
       filtered.forEach((r, idx) => {
         const displaySv = currentRole === "supervisor" ? (r.supervisor || loggedInSupervisor) : (r.supervisor || '-');
         const tr = document.createElement('tr');
         tr.innerHTML = `
           <td class="col-idx">${idx + 1}</td>
-          <td class="copyable col-id" onclick="copyToClipboard('${r.id}', event)" style="font-weight: 800; color: #fef3c7;">${r.id || '-'}</td>
+          <td class="copyable col-id" onclick="copyToClipboard('${r.id}', event)" style="font-weight: 800; color: ${idColor};">${r.id || '-'}</td>
           <td class="copyable col-name" onclick="copyToClipboard('${r.name}', event)"><strong>${r.name || '-'}</strong></td>
           <td class="copyable col-area" onclick="copyToClipboard('${r.area}', event)">${r.area || '-'}</td>
           <td class="copyable col-phone" onclick="copyToClipboard('${r.phone}', event)"><span style="direction: ltr; display: inline-block;">📞 ${r.phone || '-'}</span></td>
@@ -2905,7 +3182,7 @@
           <td class="copyable col-badge" onclick="copyToClipboard('${r.tomorrowLater}', event)"><span class="badge ${getBadgeClass(r.tomorrowLater)}">${r.tomorrowLater || '-'}</span></td>
           <td class="copyable col-hours" onclick="copyToClipboard('${r.hoursTomorrowLater}', event)">${r.hoursTomorrowLater || '-'}</td>
           <td class="copyable col-fb" onclick="copyToClipboard('${r.feedback}', event)">${renderFeedbackCell(r.feedback)}</td>
-          <td class="copyable col-sv" onclick="copyToClipboard('${displaySv}', event)"><strong>${displaySv}</strong></td>
+          <td class="copyable col-sv" onclick="copyToClipboard('${displaySv}', event)">${renderSupervisorNameCell(displaySv)}</td>
         `;
         tbody.appendChild(tr);
       });
@@ -2931,7 +3208,24 @@
 
     function getSupervisorDistinctStyle(svName) {
       if (!svName || svName === '-' || svName === '') return '';
-      const colors = [
+      if (isLightTheme()) {
+        const lightColors = [
+          { bg: "#dbeafe", border: "#1d4ed8", text: "#1e3a8a" },
+          { bg: "#ede9fe", border: "#6d28d9", text: "#4c1d95" },
+          { bg: "#dcfce7", border: "#15803d", text: "#14532d" },
+          { bg: "#ffedd5", border: "#c2410c", text: "#7c2d12" },
+          { bg: "#ccfbf1", border: "#0f766e", text: "#134e4a" },
+          { bg: "#e2e8f0", border: "#334155", text: "#0f172a" }
+        ];
+        let hash = 0;
+        for (let i = 0; i < svName.length; i++) {
+          hash = svName.charCodeAt(i) + ((hash << 5) - hash);
+        }
+        const c = lightColors[Math.abs(hash) % lightColors.length];
+        return `background-color: ${c.bg} !important; color: ${c.text} !important; border: 1px solid ${c.border} !important; padding: 4px 10px; border-radius: 6px; font-weight: 800; display: inline-block;`;
+      }
+
+      const darkColors = [
         { bg: "#1e3a8a", border: "#93c5fd" },
         { bg: "#701a75", border: "#f0abfc" },
         { bg: "#14532d", border: "#86efac" },
@@ -2948,7 +3242,7 @@
       for (let i = 0; i < svName.length; i++) {
         hash = svName.charCodeAt(i) + ((hash << 5) - hash);
       }
-      const c = colors[Math.abs(hash) % colors.length];
+      const c = darkColors[Math.abs(hash) % darkColors.length];
       return `background-color: ${c.bg} !important; color: #ffffff !important; border: 1px solid ${c.border} !important; padding: 4px 10px; border-radius: 6px; font-weight: 800; display: inline-block;`;
     }
 
@@ -3248,7 +3542,8 @@
         }
       }
 
-      return cleanVal || '-';
+      const regularColor = isLightTheme() ? '#0f172a' : '#ffffff';
+      return `<span style="color:${regularColor};">${cleanVal || '-'}</span>`;
     }
 
     function renderGenericTable(rows) {
@@ -3360,6 +3655,7 @@
     window.addEventListener('DOMContentLoaded', () => {
       applyTheme(localStorage.getItem('dashboard_theme') || 'dark');
       initSupervisorLoginDropdown();
+      initPinBoxesEvents();
 
       setTimeout(forceHideIntro, 2500);
 
@@ -3371,6 +3667,8 @@
         loggedInSupervisor = savedSupervisor || "";
         const title = currentRole === "admin" ? "م / عبدالرحمن مجدي خليل" : `المشرف: ${loggedInSupervisor}`;
         enterDashboard(title);
+      } else {
+        showRoleGateway();
       }
     });
   </script>
