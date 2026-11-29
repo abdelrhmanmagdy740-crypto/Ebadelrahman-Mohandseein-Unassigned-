@@ -6,22 +6,22 @@
   <title>Mohandiseen 3PLs-Dashboard | بوابة العمليات اللوجستية</title>
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@400;600;700;800;900&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
   <style>
-    /* 1. الواجهة الليلية: (أسود + أحمر نبيتي ملكي + بيج) */
+    /* 1. الواجهة الليلية: (أسود + أحمر نبيتي ملكي + بيج + أبيض واضح) */
     html[data-theme="dark"] {
       --bg-main: #050507;
-      --bg-card: #0e0a0e;
-      --bg-inner: #181016;
-      --input-bg: #120c11;
-      --text-main: #fef3c7;
-      --text-muted: #e6d5b8;
-      --border-accent: #881337;
-      --border-subtle: #4c0519;
-      --table-border: #630a24;
+      --bg-card: #120b10;
+      --bg-inner: #1d1219;
+      --input-bg: #160e14;
+      --text-main: #ffffff;
+      --text-muted: #f3e5d0;
+      --border-accent: #9f1239;
+      --border-subtle: #5c0b22;
+      --table-border: #7a102e;
       --orange-accent: #fef3c7;
-      --red-accent: #9f1239;
+      --red-accent: #e11d48;
       --beige-accent: #fef3c7;
-      --nav-bg: linear-gradient(90deg, #4c0519 0%, #14050a 55%, #050507 100%);
-      --card-shadow: 0 10px 28px rgba(0, 0, 0, 0.88);
+      --nav-bg: linear-gradient(90deg, #5c0b22 0%, #19060c 55%, #050507 100%);
+      --card-shadow: 0 10px 28px rgba(0, 0, 0, 0.9);
     }
 
     /* 2. الواجهة النهارية: (أبيض + رمادي غامق + أزرق) */
@@ -86,9 +86,9 @@
     }
 
     @keyframes pulseGlow {
-      0% { transform: scale(0.97); box-shadow: 0 0 35px rgba(136, 19, 55, 0.55); }
+      0% { transform: scale(0.97); box-shadow: 0 0 35px rgba(159, 18, 57, 0.55); }
       50% { transform: scale(1.03); box-shadow: 0 0 58px rgba(254, 243, 199, 0.28); }
-      100% { transform: scale(0.97); box-shadow: 0 0 35px rgba(136, 19, 55, 0.55); }
+      100% { transform: scale(0.97); box-shadow: 0 0 35px rgba(159, 18, 57, 0.55); }
     }
 
     .intro-logo-container {
@@ -96,7 +96,7 @@
       height: 220px;
       border-radius: 50%;
       padding: 5px;
-      background: linear-gradient(135deg, #881337, #fef3c7);
+      background: linear-gradient(135deg, #9f1239, #fef3c7);
       overflow: hidden;
       display: flex;
       align-items: center;
@@ -132,8 +132,8 @@
     }
 
     .skip-intro-btn:hover {
-      background: #881337;
-      color: #fef3c7;
+      background: #9f1239;
+      color: #ffffff;
     }
 
     /* الشريط العلوي */
@@ -147,7 +147,7 @@
       position: sticky;
       top: 0;
       z-index: 100;
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.22);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
       flex-wrap: wrap;
       gap: 12px;
     }
@@ -162,40 +162,63 @@
       width: 44px;
       height: 44px;
       border-radius: 50%;
-      border: 2px solid var(--border-accent);
+      border: 2px solid var(--beige-accent);
       object-fit: cover;
+    }
+
+    html[data-theme="light"] .brand-logo-mini {
+      border-color: #1d4ed8;
     }
 
     .brand-title {
       font-size: 17px;
       font-weight: 900;
-      color: var(--text-main);
+      color: #ffffff;
       line-height: 1.25;
+    }
+
+    html[data-theme="light"] .brand-title {
+      color: #1e293b;
     }
 
     .brand-sub {
       font-size: 12px;
-      color: var(--text-muted);
+      color: #fef3c7;
       font-weight: 700;
     }
 
+    html[data-theme="light"] .brand-sub {
+      color: #334155;
+    }
+
     .top-engineer-signature {
-      background: rgba(136, 19, 55, 0.25);
-      border: 1px solid var(--border-accent);
-      color: #fef3c7;
-      padding: 6px 15px;
+      background: linear-gradient(90deg, rgba(159, 18, 57, 0.65), rgba(136, 19, 55, 0.35));
+      border: 1px solid #fef3c7;
+      color: #ffffff;
+      padding: 6px 16px;
       border-radius: 20px;
       font-size: 12.5px;
-      font-weight: 800;
+      font-weight: 900;
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+    }
+
+    .top-engineer-signature .eng-name-highlight {
+      color: #fef3c7;
+      font-weight: 900;
     }
 
     html[data-theme="light"] .top-engineer-signature {
       background: #eff6ff;
       border-color: #1d4ed8;
+      color: #1e293b;
+      text-shadow: none;
+    }
+
+    html[data-theme="light"] .top-engineer-signature .eng-name-highlight {
       color: #1d4ed8;
     }
 
@@ -218,13 +241,17 @@
     }
 
     .theme-toggle-btn:hover {
-      border-color: var(--border-accent);
+      border-color: var(--beige-accent);
+    }
+
+    html[data-theme="light"] .theme-toggle-btn:hover {
+      border-color: #1d4ed8;
     }
 
     .last-update-tag {
       font-size: 11.5px;
-      font-weight: 700;
-      color: var(--orange-accent);
+      font-weight: 800;
+      color: #fef3c7;
       background: var(--bg-inner);
       border: 1px solid var(--border-subtle);
       padding: 6px 12px;
@@ -234,6 +261,23 @@
 
     html[data-theme="light"] .last-update-tag {
       color: #1d4ed8;
+    }
+
+    .active-user-pill-tag {
+      margin: 0 4px;
+      font-size: 13px;
+      font-weight: 900;
+      color: #fef3c7;
+      background: rgba(159, 18, 57, 0.38);
+      border: 1px solid rgba(254, 243, 199, 0.5);
+      padding: 5px 12px;
+      border-radius: 8px;
+    }
+
+    html[data-theme="light"] .active-user-pill-tag {
+      color: #1d4ed8;
+      background: #eff6ff;
+      border-color: #93c5fd;
     }
 
     /* القائمة الرئيسية */
@@ -247,7 +291,7 @@
       justify-content: flex-start;
       background:
         radial-gradient(circle at center, rgba(12, 3, 7, 0.86) 0%, rgba(5, 5, 7, 0.98) 100%),
-        radial-gradient(circle at 50% 30%, rgba(136, 19, 55, 0.45) 0%, rgba(76, 5, 25, 0.22) 70%),
+        radial-gradient(circle at 50% 30%, rgba(159, 18, 57, 0.45) 0%, rgba(76, 5, 25, 0.22) 70%),
         url("https://upload.wikimedia.org/wikipedia/commons/b/b4/Flag_of_the_Ottoman_Empire_%281844%E2%80%931922%29.svg") center/cover no-repeat;
       background-attachment: fixed;
     }
@@ -265,11 +309,11 @@
       margin-bottom: 20px;
       position: relative;
       z-index: 2;
-      background: rgba(14, 10, 14, 0.9);
+      background: rgba(18, 11, 16, 0.92);
       padding: 14px 30px;
       border-radius: 18px;
-      border: 1px solid rgba(136, 19, 55, 0.75);
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+      border: 1px solid rgba(254, 243, 199, 0.35);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.65);
       backdrop-filter: blur(8px);
       width: 100%;
       max-width: 780px;
@@ -319,7 +363,7 @@
     .hub-main-title-en {
       font-size: 26px;
       font-weight: 900;
-      color: #fef3c7;
+      color: #ffffff;
       margin: 0;
       letter-spacing: 0.6px;
       direction: ltr;
@@ -342,7 +386,7 @@
 
     .hub-sub-title {
       font-size: 13.5px;
-      color: #e6d5b8;
+      color: #f3e5d0;
       margin-top: 6px;
       font-weight: 600;
     }
@@ -362,12 +406,12 @@
     }
 
     .hub-category-card {
-      background: rgba(14, 10, 14, 0.92);
-      border: 1px solid rgba(136, 19, 55, 0.65);
+      background: rgba(18, 11, 16, 0.94);
+      border: 1px solid rgba(159, 18, 57, 0.72);
       backdrop-filter: blur(12px);
       border-radius: 18px;
       padding: 20px 18px;
-      box-shadow: 0 10px 35px rgba(0, 0, 0, 0.7);
+      box-shadow: 0 10px 35px rgba(0, 0, 0, 0.75);
       display: flex;
       flex-direction: column;
     }
@@ -395,7 +439,7 @@
       align-items: center;
       gap: 10px;
       padding-bottom: 12px;
-      border-bottom: 1px solid rgba(254, 243, 199, 0.18);
+      border-bottom: 1px solid rgba(254, 243, 199, 0.22);
       margin-bottom: 14px;
     }
 
@@ -412,9 +456,9 @@
     }
 
     .hub-sheet-btn {
-      background: rgba(24, 16, 22, 0.92);
-      border: 1px solid rgba(136, 19, 55, 0.45);
-      color: #fef3c7;
+      background: rgba(29, 18, 25, 0.95);
+      border: 1px solid rgba(159, 18, 57, 0.55);
+      color: #ffffff;
       padding: 10px 14px;
       border-radius: 10px;
       cursor: pointer;
@@ -431,7 +475,7 @@
     }
 
     .hub-sheet-btn:hover {
-      background: linear-gradient(90deg, #881337 0%, #4c0519 100%);
+      background: linear-gradient(90deg, #9f1239 0%, #5c0b22 100%);
       border-color: #fef3c7;
       padding-right: 18px;
     }
@@ -446,23 +490,23 @@
       display: block;
       font-size: 13.5px;
       font-weight: 800;
+      color: #ffffff;
+    }
+
+    html[data-theme="light"] .btn-title-en {
       color: inherit;
     }
 
     .btn-title-ar {
       display: block;
       font-size: 11.5px;
-      font-weight: 600;
-      color: #e6d5b8;
+      font-weight: 700;
+      color: #fef3c7;
       margin-top: 2px;
     }
 
     html[data-theme="light"] .btn-title-ar {
       color: #334155;
-    }
-
-    .hub-sheet-btn:hover .btn-title-ar {
-      color: #fef3c7;
     }
 
     html[data-theme="light"] .hub-sheet-btn:hover .btn-title-ar {
@@ -494,13 +538,13 @@
       position: sticky;
       top: 66px;
       z-index: 90;
-      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
     }
 
     .btn-return-hub {
       background: var(--border-accent);
-      color: #fef3c7;
-      border: 1px solid var(--border-accent);
+      color: #ffffff;
+      border: 1px solid rgba(254, 243, 199, 0.35);
       padding: 7px 14px;
       border-radius: 8px;
       font-size: 12.5px;
@@ -511,12 +555,8 @@
       gap: 6px;
     }
 
-    html[data-theme="light"] .btn-return-hub {
-      color: #ffffff;
-    }
-
     .btn-return-hub:hover {
-      opacity: 0.92;
+      opacity: 0.94;
     }
 
     .cat-dropdown {
@@ -542,8 +582,15 @@
     .cat-dropdown:hover .cat-btn,
     .cat-btn.has-active {
       background: var(--bg-card);
-      border-color: var(--border-accent);
-      color: var(--border-accent);
+      border-color: #fef3c7;
+      color: #fef3c7;
+    }
+
+    html[data-theme="light"] .cat-btn:hover,
+    html[data-theme="light"] .cat-dropdown:hover .cat-btn,
+    html[data-theme="light"] .cat-btn.has-active {
+      border-color: #1d4ed8;
+      color: #1d4ed8;
     }
 
     .cat-menu {
@@ -553,7 +600,7 @@
       right: 0;
       background: var(--bg-card);
       min-width: 290px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.32);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
       border: 1px solid var(--border-accent);
       border-radius: 10px;
       z-index: 1000;
@@ -580,37 +627,54 @@
 
     .cat-item-btn:hover {
       background: var(--bg-inner);
-      color: var(--text-main);
+      color: #ffffff;
       padding-right: 20px;
+    }
+
+    html[data-theme="light"] .cat-item-btn:hover {
+      color: #1e293b;
     }
 
     .cat-item-btn.active-item {
       background: var(--bg-inner);
-      color: var(--border-accent);
+      color: #fef3c7;
       font-weight: 900;
-      border-right: 4px solid var(--border-accent);
+      border-right: 4px solid #fef3c7;
+    }
+
+    html[data-theme="light"] .cat-item-btn.active-item {
+      color: #1d4ed8;
+      border-right-color: #1d4ed8;
     }
 
     .cat-item-btn .menu-title-en {
       display: block;
       font-size: 12.5px;
       font-weight: 800;
-      color: var(--text-main);
+      color: #ffffff;
+    }
+
+    html[data-theme="light"] .cat-item-btn .menu-title-en {
+      color: #1e293b;
     }
 
     .cat-item-btn .menu-title-ar {
       display: block;
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--border-accent);
-      margin-top: 1px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #fef3c7;
+      margin-top: 2px;
+    }
+
+    html[data-theme="light"] .cat-item-btn .menu-title-ar {
+      color: #1d4ed8;
     }
 
     .current-active-badge {
       margin-right: auto;
       background: var(--bg-inner);
-      border: 1px solid var(--border-accent);
-      color: var(--border-accent);
+      border: 1px solid rgba(254, 243, 199, 0.45);
+      color: #fef3c7;
       padding: 5px 12px;
       border-radius: 20px;
       font-size: 12px;
@@ -618,6 +682,11 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
+    }
+
+    html[data-theme="light"] .current-active-badge {
+      border-color: #1d4ed8;
+      color: #1d4ed8;
     }
 
     /* الحاويات والبطاقات */
@@ -667,7 +736,7 @@
 
     .signature-text {
       text-align: center;
-      color: var(--orange-accent);
+      color: #fef3c7;
       font-family: 'Caveat', cursive, sans-serif;
       font-size: 21px;
       margin-bottom: 22px;
@@ -713,7 +782,7 @@
 
     .btn-login-action {
       background: var(--border-accent);
-      color: #fef3c7;
+      color: #ffffff;
       width: 100%;
       padding: 13px;
       font-size: 15.5px;
@@ -722,15 +791,11 @@
       border: none;
       cursor: pointer;
       margin-top: 6px;
-      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
-    }
-
-    html[data-theme="light"] .btn-login-action {
-      color: #ffffff;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
     }
 
     .btn-login-action:hover {
-      opacity: 0.94;
+      opacity: 0.95;
     }
 
     .switch-link {
@@ -739,11 +804,15 @@
     }
 
     .switch-link a {
-      color: var(--border-accent);
+      color: #fef3c7;
       text-decoration: none;
       font-size: 13px;
       font-weight: 700;
       cursor: pointer;
+    }
+
+    html[data-theme="light"] .switch-link a {
+      color: #1d4ed8;
     }
 
     /* الأزرار والإحصائيات */
@@ -761,19 +830,30 @@
     }
 
     .btn-outline {
-      background: transparent;
+      background: var(--bg-inner);
       border: 1px solid var(--border-subtle);
-      color: var(--text-main);
+      color: #ffffff;
+    }
+
+    html[data-theme="light"] .btn-outline {
+      background: transparent;
+      color: #1e293b;
     }
 
     .btn-outline:hover {
-      border-color: var(--border-accent);
+      border-color: #fef3c7;
+      color: #fef3c7;
+    }
+
+    html[data-theme="light"] .btn-outline:hover {
+      border-color: #1d4ed8;
+      color: #1d4ed8;
       background: var(--bg-inner);
     }
 
     .btn-excel {
       background: #059669;
-      color: #fff;
+      color: #ffffff;
       border: 1px solid #047857;
     }
 
@@ -797,10 +877,6 @@
 
     .btn-sort-toggle:hover {
       background: var(--border-accent);
-      color: #fef3c7;
-    }
-
-    html[data-theme="light"] .btn-sort-toggle:hover {
       color: #ffffff;
     }
 
@@ -820,6 +896,11 @@
       flex-wrap: wrap;
       gap: 8px;
       font-weight: 800;
+      color: #ffffff;
+    }
+
+    html[data-theme="light"] .stats-block-header {
+      color: #1e293b;
     }
 
     .stats-grid {
@@ -834,7 +915,7 @@
       border-radius: 10px;
       padding: 14px 16px;
       border-right: 4px solid var(--border-accent);
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
     }
 
     .stat-val {
@@ -954,7 +1035,12 @@
 
     .search-input:focus,
     .filter-select:focus {
-      border-color: var(--border-accent);
+      border-color: #fef3c7;
+    }
+
+    html[data-theme="light"] .search-input:focus,
+    html[data-theme="light"] .filter-select:focus {
+      border-color: #1d4ed8;
     }
 
     .search-input {
@@ -968,8 +1054,12 @@
     }
 
     .sv-locked-filter {
-      border-color: var(--border-accent) !important;
+      border-color: #fef3c7 !important;
       font-weight: 800 !important;
+    }
+
+    html[data-theme="light"] .sv-locked-filter {
+      border-color: #1d4ed8 !important;
     }
 
     .multiselect-container {
@@ -1008,7 +1098,7 @@
       overflow-y: auto;
       z-index: 1050;
       padding: 6px;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
     }
 
     .multiselect-container.open .multiselect-dropdown {
@@ -1026,10 +1116,14 @@
     .multiselect-actions button {
       background: transparent;
       border: none;
-      color: var(--border-accent);
+      color: #fef3c7;
       font-size: 11px;
       font-weight: 800;
       cursor: pointer;
+    }
+
+    html[data-theme="light"] .multiselect-actions button {
+      color: #1d4ed8;
     }
 
     .multiselect-item {
@@ -1050,7 +1144,7 @@
 
     .multiselect-item input[type="checkbox"] {
       cursor: pointer;
-      accent-color: var(--border-accent);
+      accent-color: #9f1239;
     }
 
     .table-container {
@@ -1100,7 +1194,11 @@
     }
 
     tbody tr:nth-child(even) {
-      background: rgba(128, 128, 128, 0.03);
+      background: rgba(254, 243, 199, 0.025);
+    }
+
+    html[data-theme="light"] tbody tr:nth-child(even) {
+      background: rgba(30, 41, 59, 0.03);
     }
 
     tbody tr:hover {
@@ -1108,7 +1206,7 @@
     }
 
     html[data-theme="dark"] tbody tr:hover {
-      background: rgba(136, 19, 55, 0.18);
+      background: rgba(159, 18, 57, 0.22);
     }
 
     .copyable {
@@ -1141,8 +1239,8 @@
     }
 
     .badge-published {
-      background: rgba(29, 78, 216, 0.16);
-      color: #60a5fa;
+      background: rgba(29, 78, 216, 0.18);
+      color: #93c5fd;
       border: 1px solid #3b82f6;
     }
 
@@ -1151,8 +1249,8 @@
     }
 
     .badge-evaluated {
-      background: rgba(34, 197, 94, 0.16);
-      color: #4ade80;
+      background: rgba(34, 197, 94, 0.18);
+      color: #86efac;
       border: 1px solid #16a34a;
     }
 
@@ -1161,8 +1259,8 @@
     }
 
     .badge-not-chosen {
-      background: rgba(239, 68, 68, 0.16);
-      color: #f87171;
+      background: rgba(239, 68, 68, 0.18);
+      color: #fca5a5;
       border: 1px solid #dc2626;
     }
 
@@ -1249,9 +1347,13 @@
     .loading-state {
       text-align: center;
       padding: 35px;
-      color: var(--border-accent);
+      color: #fef3c7;
       font-size: 15px;
       font-weight: bold;
+    }
+
+    html[data-theme="light"] .loading-state {
+      color: #1d4ed8;
     }
 
     .hidden {
@@ -1278,7 +1380,7 @@
     <button class="skip-intro-btn" onclick="forceHideIntro()">تخطي الشعار الافتتاحي ✕</button>
   </div>
 
-  <div id="copy-toast">📋 تم النسخ: <span id="toast-text" style="color: var(--border-accent);"></span></div>
+  <div id="copy-toast">📋 تم النسخ: <span id="toast-text" style="color: #fef3c7;"></span></div>
 
   <header class="navbar">
     <div class="brand-box">
@@ -1289,8 +1391,8 @@
       </div>
     </div>
 
-    <div id="top-engineer-banner" class="top-engineer-signature hidden">
-      <span>✍️ مع تحياتي : مهندس / عبدالرحمن مجدي</span>
+    <div id="top-engineer-banner" class="top-engineer-signature">
+      <span>✍️ م / <strong class="eng-name-highlight">عبدالرحمن مجدي خليل</strong></span>
     </div>
     
     <div class="nav-actions">
@@ -1303,7 +1405,7 @@
         <span id="last-update-time" class="last-update-tag">🕒 جاري جلب وقت تحديث الشيت...</span>
         <button class="btn btn-outline" onclick="openPortalHub()">🏠 القائمة الرئيسية</button>
         <button class="btn btn-outline" onclick="refreshCurrentTab()">🔄 تحديث البيانات</button>
-        <span id="current-user-name" style="margin: 0 4px; font-size: 13px; font-weight: 800; color: var(--border-accent);"></span>
+        <span id="current-user-name" class="active-user-pill-tag"></span>
         <button class="btn btn-outline" onclick="logout()">خروج</button>
       </div>
     </div>
@@ -1415,7 +1517,7 @@
 
     <div class="current-active-badge">
       <span>الصفحة الحالية:</span>
-      <span id="active-sheet-indicator">Manual Assigned</span>
+      <span id="active-sheet-indicator" style="color: #ffffff;">Manual Assigned</span>
     </div>
   </nav>
 
@@ -1524,7 +1626,7 @@
     <div id="office-login-box" class="auth-wrapper">
       <img class="login-brand-logo" src="logo.png" alt="Logo">
       <h2 class="auth-title">تسجيل دخول المشرفين</h2>
-      <span class="signature-text">With regards : Engineer Abd el-rahman Magdy</span>
+      <span class="signature-text">With regards : Engineer Abd el-rahman Magdy Khalil</span>
       
       <div class="form-group">
         <label>① اختار اسم المشرف</label>
@@ -1537,7 +1639,7 @@
       </div>
 
       <button class="btn-login-action" onclick="loginSupervisor()">تسجيل الدخول</button>
-      <div class="switch-link"><a onclick="showAdminLogin()">⚙ دخول المهندس / عبدالرحمن مجدي</a></div>
+      <div class="switch-link"><a onclick="showAdminLogin()">⚙ دخول المهندس / عبدالرحمن مجدي خليل</a></div>
     </div>
 
     <div id="admin-login-box" class="auth-wrapper hidden">
@@ -1560,7 +1662,7 @@
         <div class="stats-section-block">
           <div class="stats-block-header">
             <div class="zone-title-tag"><span>🌐</span><span id="stats-header-scope">إحصائيات المناديب المسندين</span></div>
-            <span id="selected-day-badge" style="font-size: 12px; color: var(--border-accent); font-weight: bold;">اليوم (Today)</span>
+            <span id="selected-day-badge" style="font-size: 12px; color: #fef3c7; font-weight: bold;">اليوم (Today)</span>
           </div>
           <div class="stats-grid">
             <div class="stat-card" style="border-right-color: var(--border-accent);">
@@ -1878,7 +1980,7 @@
         currentRole = "admin";
         loggedInSupervisor = "";
         saveSession();
-        enterDashboard("المهندس / عبدالرحمن مجدي");
+        enterDashboard("م / عبدالرحمن مجدي خليل");
       } else {
         alert("كلمة مرور المسؤول غير صحيحة!");
       }
@@ -1897,6 +1999,9 @@
       document.getElementById('admin-login-box').classList.add('hidden');
       document.getElementById('user-pill').classList.remove('hidden');
       document.getElementById('current-user-name').innerText = "👤 " + title;
+
+      const sigBanner = document.getElementById('top-engineer-banner');
+      if (sigBanner) sigBanner.classList.remove('hidden');
 
       const adminReport = document.getElementById('admin-report-card');
       const scopeHeader = document.getElementById('stats-header-scope');
@@ -1929,8 +2034,6 @@
       document.getElementById('view-manual-assigned').classList.add('hidden');
       document.getElementById('view-generic-portal').classList.add('hidden');
       document.getElementById('user-pill').classList.add('hidden');
-      const sigBanner = document.getElementById('top-engineer-banner');
-      if (sigBanner) sigBanner.classList.add('hidden');
       document.getElementById('supervisor-pass').value = '';
       document.getElementById('admin-pass').value = '';
       showOfficeLogin();
@@ -1963,7 +2066,7 @@
       localStorage.setItem('auth_active_tab', sheetName);
 
       const sigBanner = document.getElementById('top-engineer-banner');
-      if (sigBanner) sigBanner.classList.add('hidden');
+      if (sigBanner) sigBanner.classList.remove('hidden');
 
       document.getElementById('portal-hub-view').classList.add('hidden');
       document.getElementById('portal-nav-bar').classList.remove('hidden');
@@ -1990,7 +2093,10 @@
       } else {
         document.getElementById('view-manual-assigned').classList.add('hidden');
         document.getElementById('view-generic-portal').classList.remove('hidden');
-        document.getElementById('generic-tab-title').innerHTML = `<span>${meta.en}</span> <span style="font-size: 13px; color: var(--border-accent); font-weight: 700;">— ${meta.ar}</span>`;
+        document.getElementById('generic-tab-title').innerHTML = `<span>${meta.en}</span> <span style="font-size: 13px; color: #fef3c7; font-weight: 800;">— ${meta.ar}</span>`;
+        if (document.documentElement.getAttribute('data-theme') === 'light') {
+          document.getElementById('generic-tab-title').innerHTML = `<span>${meta.en}</span> <span style="font-size: 13px; color: #1d4ed8; font-weight: 800;">— ${meta.ar}</span>`;
+        }
         document.getElementById('generic-search-box').value = '';
         fetchGenericSheetData(sheetName);
       }
@@ -2136,7 +2242,7 @@
         if (z.includes('mohandiseen') || z.includes('مهندس')) return "#fef3c7";
         if (z.includes('hadayek') || z.includes('حدائق')) return "#fde68a";
         if (z.includes('shobra') || z.includes('شبرا')) return "#f5d0a9";
-        return ["#fef3c7", "#fde68a", "#f5d0a9", "#f87171", "#fb7185"][index % 5];
+        return ["#fef3c7", "#fde68a", "#f5d0a9", "#ffffff", "#fed7aa"][index % 5];
       }
     }
 
@@ -2174,7 +2280,7 @@
       if (lower.includes('holiday')) return `<span class="badge-fb-danger-red">${cleanFb}</span>`;
       if (lower.includes('remove') || lower.includes('s.p')) return `<span class="badge-fb-danger-red">${cleanFb}</span>`;
       if (lower.includes('day by day') || lower === 'day') return `<span class="badge-fb-day-green">${cleanFb}</span>`;
-      return `<span style="color: var(--orange-accent); font-size: 12.5px; font-weight: 800;">${cleanFb}</span>`;
+      return `<span style="color: #fef3c7; font-size: 12.5px; font-weight: 800;">${cleanFb}</span>`;
     }
 
     function renderSupervisorNameCell(name) {
@@ -2183,7 +2289,7 @@
       if (lower.includes('holiday')) return `<span class="badge-fb-danger-red">${clean}</span>`;
       if (lower.includes('remove') || lower.includes('s.p')) return `<span class="badge-fb-danger-red">${clean}</span>`;
       if (lower.includes('day by day') || lower === 'day') return `<span class="badge-fb-day-green">${clean}</span>`;
-      return clean;
+      return `<span style="color: #ffffff; font-weight: 800;">${clean}</span>`;
     }
 
     function toggleSvDropdown() {
@@ -2713,7 +2819,7 @@
         const tr = document.createElement('tr');
         tr.innerHTML = `
           <td class="col-idx">${idx + 1}</td>
-          <td class="copyable col-id" onclick="copyToClipboard('${r.id}', event)" style="font-weight: 800; color: var(--border-accent);">${r.id || '-'}</td>
+          <td class="copyable col-id" onclick="copyToClipboard('${r.id}', event)" style="font-weight: 800; color: #fef3c7;">${r.id || '-'}</td>
           <td class="copyable col-name" onclick="copyToClipboard('${r.name}', event)"><strong>${r.name || '-'}</strong></td>
           <td class="copyable col-area" onclick="copyToClipboard('${r.area}', event)">${r.area || '-'}</td>
           <td class="copyable col-phone" onclick="copyToClipboard('${r.phone}', event)"><span style="direction: ltr; display: inline-block;">📞 ${r.phone || '-'}</span></td>
@@ -2751,16 +2857,16 @@
     function getSupervisorDistinctStyle(svName) {
       if (!svName || svName === '-' || svName === '') return '';
       const colors = [
-        { bg: "#1e3a8a", border: "#3b82f6" },
-        { bg: "#701a75", border: "#d946ef" },
-        { bg: "#14532d", border: "#22c55e" },
-        { bg: "#7c2d12", border: "#f97316" },
-        { bg: "#0f766e", border: "#14b8a6" },
-        { bg: "#831843", border: "#f43f5e" },
-        { bg: "#312e81", border: "#6366f1" },
-        { bg: "#365314", border: "#84cc16" },
-        { bg: "#581c87", border: "#a855f7" },
-        { bg: "#1e293b", border: "#94a3b8" }
+        { bg: "#1e3a8a", border: "#93c5fd" },
+        { bg: "#701a75", border: "#f0abfc" },
+        { bg: "#14532d", border: "#86efac" },
+        { bg: "#7c2d12", border: "#fdba74" },
+        { bg: "#0f766e", border: "#5eead4" },
+        { bg: "#831843", border: "#f9a8d4" },
+        { bg: "#312e81", border: "#a5b4fc" },
+        { bg: "#365314", border: "#bef264" },
+        { bg: "#581c87", border: "#d8b4fe" },
+        { bg: "#4c0519", border: "#fef3c7" }
       ];
       
       let hash = 0;
@@ -3188,7 +3294,7 @@
       if (savedRole) {
         currentRole = savedRole;
         loggedInSupervisor = savedSupervisor || "";
-        const title = currentRole === "admin" ? "المهندس / عبدالرحمن مجدي" : `المشرف: ${loggedInSupervisor}`;
+        const title = currentRole === "admin" ? "م / عبدالرحمن مجدي خليل" : `المشرف: ${loggedInSupervisor}`;
         enterDashboard(title);
       }
     });
