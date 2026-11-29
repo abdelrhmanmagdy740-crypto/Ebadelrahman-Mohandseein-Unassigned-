@@ -60,7 +60,6 @@
       line-height: 1.55;
     }
 
-    /* أنيميشن آمن ومضمون لإخفاء الشاشة الافتتاحية ذاتياً بعد 2.5 ثانية */
     @keyframes autoDismissIntro {
       0%, 75% { opacity: 1; visibility: visible; pointer-events: all; }
       100% { opacity: 0; visibility: hidden; pointer-events: none; }
@@ -136,7 +135,6 @@
       color: #ffffff;
     }
 
-    /* الشريط العلوي */
     .navbar {
       background: var(--nav-bg);
       border-bottom: 2px solid var(--border-accent);
@@ -513,6 +511,24 @@
       color: #e0e7ff;
     }
 
+    .col-range-badge {
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 5px;
+      background: rgba(254, 243, 199, 0.14);
+      color: #fef3c7;
+      border: 1px solid rgba(254, 243, 199, 0.35);
+      direction: ltr;
+      margin-left: 6px;
+    }
+
+    html[data-theme="light"] .col-range-badge {
+      background: #eff6ff;
+      color: #1d4ed8;
+      border-color: #93c5fd;
+    }
+
     .hub-sheet-btn .arrow-icon {
       font-size: 12px;
       color: #fef3c7;
@@ -599,7 +615,7 @@
       top: calc(100% + 4px);
       right: 0;
       background: var(--bg-card);
-      min-width: 290px;
+      min-width: 310px;
       box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
       border: 1px solid var(--border-accent);
       border-radius: 10px;
@@ -1371,7 +1387,7 @@
 </head>
 <body>
 
-  <!-- شاشة اللوجو الافتتاحية مع حماية الإخفاء التلقائي -->
+  <!-- شاشة اللوجو الافتتاحية -->
   <div id="intro-screen">
     <div class="intro-logo-container">
       <img src="logo.png" alt="Logo">
@@ -1411,6 +1427,7 @@
     </div>
   </header>
 
+  <!-- شريط التنقل السريع للأقسام -->
   <nav id="portal-nav-bar" class="portal-categories-bar hidden">
     <button class="btn-return-hub" onclick="openPortalHub()">🏠 القائمة الرئيسية</button>
 
@@ -1420,12 +1437,12 @@
         <span>▼</span>
       </button>
       <div class="cat-menu">
-        <button class="cat-item-btn" onclick="switchPortalTab('Manual Assigned')">
-          <div><span class="menu-title-en">Manual Assigned</span><span class="menu-title-ar">الاصين و الاسناد</span></div>
+        <button class="cat-item-btn" onclick="switchPortalTab('Form Unassigned Mohandssein')">
+          <div><span class="menu-title-en">Form Unassigned Mohandssein</span><span class="menu-title-ar">الإسناد والتوزيع (A:N)</span></div>
           <span style="font-size:10px;">●</span>
         </button>
         <button class="cat-item-btn" onclick="switchPortalTab('Hedcount Mohandssein')">
-          <div><span class="menu-title-en">Hedcount Mohandssein</span><span class="menu-title-ar">الهيدكاونت بالكامل</span></div>
+          <div><span class="menu-title-en">Hedcount Mohandssein</span><span class="menu-title-ar">الهيدكاونت بالكامل (A:K)</span></div>
           <span style="font-size:10px;">●</span>
         </button>
       </div>
@@ -1437,20 +1454,20 @@
         <span>▼</span>
       </button>
       <div class="cat-menu">
-        <button class="cat-item-btn" onclick="switchPortalTab('Rider\'s daliy performance')">
-          <div><span class="menu-title-en">Rider's daliy performance</span><span class="menu-title-ar">الأداء اليومي للمناديب</span></div>
+        <button class="cat-item-btn" onclick="switchPortalTab('تقرير الاداء اليومي للمناديب')">
+          <div><span class="menu-title-en">تقرير الاداء اليومي للمناديب</span><span class="menu-title-ar">الأداء اليومي (A:T)</span></div>
           <span style="font-size:10px;">●</span>
         </button>
-        <button class="cat-item-btn" onclick="switchPortalTab('Rider\'s monthly performance')">
-          <div><span class="menu-title-en">Rider's monthly performance</span><span class="menu-title-ar">الأداء الشهري للمناديب</span></div>
+        <button class="cat-item-btn" onclick="switchPortalTab('تقرير اداء المناديب الشهري التراكمي')">
+          <div><span class="menu-title-en">تقرير اداء المناديب الشهري التراكمي</span><span class="menu-title-ar">الأداء الشهري التراكمي (A:T)</span></div>
           <span style="font-size:10px;">●</span>
         </button>
-        <button class="cat-item-btn" onclick="switchPortalTab('Contract Follow up')">
-          <div><span class="menu-title-en">Contract Follow up</span><span class="menu-title-ar">متابعة تجديد العقود</span></div>
+        <button class="cat-item-btn" onclick="switchPortalTab('متابعة انتهاء العقود')">
+          <div><span class="menu-title-en">متابعة انتهاء العقود</span><span class="menu-title-ar">تجديد العقود (A:H)</span></div>
           <span style="font-size:10px;">●</span>
         </button>
-        <button class="cat-item-btn" onclick="switchPortalTab('Report on cancelled orders')">
-          <div><span class="menu-title-en">Report on cancelled orders</span><span class="menu-title-ar">افادة الأوردرات الملغية</span></div>
+        <button class="cat-item-btn" onclick="switchPortalTab('افادة الاوردرات الكانسل')">
+          <div><span class="menu-title-en">افادة الاوردرات الكانسل</span><span class="menu-title-ar">الأوردرات الملغية (A:R)</span></div>
           <span style="font-size:10px;">●</span>
         </button>
       </div>
@@ -1462,12 +1479,16 @@
         <span>▼</span>
       </button>
       <div class="cat-menu">
-        <button class="cat-item-btn" onclick="switchPortalTab('New rider\'s accounts')">
-          <div><span class="menu-title-en">New rider's accounts</span><span class="menu-title-ar">حسابات المناديب الجدد</span></div>
+        <button class="cat-item-btn" onclick="switchPortalTab('Hiring sheet')">
+          <div><span class="menu-title-en">Hiring sheet</span><span class="menu-title-ar">شيت التعيينات (A:I)</span></div>
           <span style="font-size:10px;">●</span>
         </button>
-        <button class="cat-item-btn" onclick="switchPortalTab('Reactivation rider\'s accounts')">
-          <div><span class="menu-title-en">Reactivation rider's accounts</span><span class="menu-title-ar">حسابات المناديب الــ( معاد تنشيطها )</span></div>
+        <button class="cat-item-btn" onclick="switchPortalTab('Riders NEW Accounts')">
+          <div><span class="menu-title-en">Riders NEW Accounts</span><span class="menu-title-ar">حسابات المناديب الجدد (A:R)</span></div>
+          <span style="font-size:10px;">●</span>
+        </button>
+        <button class="cat-item-btn" onclick="switchPortalTab('Riders Reactivation Accounts')">
+          <div><span class="menu-title-en">Riders Reactivation Accounts</span><span class="menu-title-ar">الحسابات المعاد تنشيطها (A:P)</span></div>
           <span style="font-size:10px;">●</span>
         </button>
       </div>
@@ -1480,11 +1501,11 @@
       </button>
       <div class="cat-menu">
         <button class="cat-item-btn" onclick="switchPortalTab('Wallet details')">
-          <div><span class="menu-title-en">Wallet details</span><span class="menu-title-ar">متابعه محافظ المناديب</span></div>
+          <div><span class="menu-title-en">Wallet details</span><span class="menu-title-ar">تفاصيل محافظ المناديب (A:G)</span></div>
           <span style="font-size:10px;">●</span>
         </button>
-        <button class="cat-item-btn" onclick="switchPortalTab('Equipment')">
-          <div><span class="btn-title-en">Equipment</span><span class="btn-title-ar">العهد والمعدات المسحوبه خلال الشهر</span></div>
+        <button class="cat-item-btn" onclick="switchPortalTab('جرد العهده')">
+          <div><span class="menu-title-en">جرد العهده</span><span class="menu-title-ar">جرد العهدة والمعدات (A:G)</span></div>
           <span style="font-size:10px;">●</span>
         </button>
       </div>
@@ -1496,20 +1517,16 @@
         <span>▼</span>
       </button>
       <div class="cat-menu">
-        <button class="cat-item-btn" onclick="switchPortalTab('Security Inquiry')">
-          <div><span class="menu-title-en">Security Inquiry</span><span class="menu-title-ar">الاستعلام والفحص الأمني</span></div>
+        <button class="cat-item-btn" onclick="switchPortalTab('Actions & Coaching  View ( Mohandssen )')">
+          <div><span class="menu-title-en">Actions &amp; Coaching View ( Mohandssen )</span><span class="menu-title-ar">الإيقافات والكوتشنج (A:I)</span></div>
           <span style="font-size:10px;">●</span>
         </button>
-        <button class="cat-item-btn" onclick="switchPortalTab('Actions & Coaching')">
-          <div><span class="menu-title-en">Actions & Coaching</span><span class="menu-title-ar">الايقافات و الكوتشنج</span></div>
+        <button class="cat-item-btn" onclick="switchPortalTab('التصالحات')">
+          <div><span class="menu-title-en">التصالحات</span><span class="menu-title-ar">التصالحات القانونية (A:H)</span></div>
           <span style="font-size:10px;">●</span>
         </button>
-        <button class="cat-item-btn" onclick="switchPortalTab('Legal Settlements')">
-          <div><span class="menu-title-en">Legal Settlements</span><span class="menu-title-ar">التصالحات القانونية</span></div>
-          <span style="font-size:10px;">●</span>
-        </button>
-        <button class="cat-item-btn" onclick="switchPortalTab('Invalid hiring')">
-          <div><span class="menu-title-en">Invalid hiring</span><span class="menu-title-ar">الاستعلامات المرفوضة</span></div>
+        <button class="cat-item-btn" onclick="switchPortalTab('invalid')">
+          <div><span class="menu-title-en">invalid</span><span class="menu-title-ar">الاستعلامات المرفوضة (A:H)</span></div>
           <span style="font-size:10px;">●</span>
         </button>
       </div>
@@ -1517,10 +1534,11 @@
 
     <div class="current-active-badge">
       <span>الصفحة الحالية:</span>
-      <span id="active-sheet-indicator" style="color: #ffffff;">Manual Assigned</span>
+      <span id="active-sheet-indicator" style="color: #ffffff;">Form Unassigned Mohandssein</span>
     </div>
   </nav>
 
+  <!-- القائمة الرئيسية (الـ 14 تبويب المحددين) -->
   <div id="portal-hub-view" class="hidden">
     <div class="quran-header-banner">
       <h2 class="quran-ayah">🤍 وَقُلْ رَبِّ زِدْنِي عِلْمًا 🤍</h2>
@@ -1537,12 +1555,18 @@
       <div class="hub-category-card">
         <div class="hub-cat-title"><span>🛵</span><span>عمليات الإسناد والتوزيع</span></div>
         <div class="hub-sheets-list">
-          <button class="hub-sheet-btn" onclick="switchPortalTab('Manual Assigned')">
-            <div><span class="btn-title-en">Manual Assigned</span><span class="btn-title-ar">الاصين و الاسناد</span></div>
+          <button class="hub-sheet-btn" onclick="switchPortalTab('Form Unassigned Mohandssein')">
+            <div>
+              <span class="btn-title-en">Form Unassigned Mohandssein</span>
+              <span class="btn-title-ar">الإسناد والتوزيع <span class="col-range-badge">A:N</span></span>
+            </div>
             <span class="arrow-icon">◀</span>
           </button>
           <button class="hub-sheet-btn" onclick="switchPortalTab('Hedcount Mohandssein')">
-            <div><span class="btn-title-en">Hedcount Mohandssein</span><span class="btn-title-ar">الهيدكاونت بالكامل</span></div>
+            <div>
+              <span class="btn-title-en">Hedcount Mohandssein</span>
+              <span class="btn-title-ar">الهيدكاونت بالكامل <span class="col-range-badge">A:K</span></span>
+            </div>
             <span class="arrow-icon">◀</span>
           </button>
         </div>
@@ -1551,20 +1575,32 @@
       <div class="hub-category-card">
         <div class="hub-cat-title"><span>📈</span><span>الأداء والعمليات</span></div>
         <div class="hub-sheets-list">
-          <button class="hub-sheet-btn" onclick="switchPortalTab('Rider\'s daliy performance')">
-            <div><span class="btn-title-en">Rider's daliy performance</span><span class="btn-title-ar">الأداء اليومي للمناديب</span></div>
+          <button class="hub-sheet-btn" onclick="switchPortalTab('تقرير الاداء اليومي للمناديب')">
+            <div>
+              <span class="btn-title-en">تقرير الاداء اليومي للمناديب</span>
+              <span class="btn-title-ar">الأداء اليومي للمناديب <span class="col-range-badge">A:T</span></span>
+            </div>
             <span class="arrow-icon">◀</span>
           </button>
-          <button class="hub-sheet-btn" onclick="switchPortalTab('Rider\'s monthly performance')">
-            <div><span class="btn-title-en">Rider's monthly performance</span><span class="btn-title-ar">الأداء الشهري للمناديب</span></div>
+          <button class="hub-sheet-btn" onclick="switchPortalTab('تقرير اداء المناديب الشهري التراكمي')">
+            <div>
+              <span class="btn-title-en">تقرير اداء المناديب الشهري التراكمي</span>
+              <span class="btn-title-ar">الأداء الشهري التراكمي <span class="col-range-badge">A:T</span></span>
+            </div>
             <span class="arrow-icon">◀</span>
           </button>
-          <button class="hub-sheet-btn" onclick="switchPortalTab('Contract Follow up')">
-            <div><span class="btn-title-en">Contract Follow up</span><span class="btn-title-ar">متابعة تجديد العقود</span></div>
+          <button class="hub-sheet-btn" onclick="switchPortalTab('متابعة انتهاء العقود')">
+            <div>
+              <span class="btn-title-en">متابعة انتهاء العقود</span>
+              <span class="btn-title-ar">متابعة تجديد العقود <span class="col-range-badge">A:H</span></span>
+            </div>
             <span class="arrow-icon">◀</span>
           </button>
-          <button class="hub-sheet-btn" onclick="switchPortalTab('Report on cancelled orders')">
-            <div><span class="btn-title-en">Report on cancelled orders</span><span class="btn-title-ar">افادة الأوردرات الملغية</span></div>
+          <button class="hub-sheet-btn" onclick="switchPortalTab('افادة الاوردرات الكانسل')">
+            <div>
+              <span class="btn-title-en">افادة الاوردرات الكانسل</span>
+              <span class="btn-title-ar">إفادة الأوردرات الملغية <span class="col-range-badge">A:R</span></span>
+            </div>
             <span class="arrow-icon">◀</span>
           </button>
         </div>
@@ -1573,12 +1609,25 @@
       <div class="hub-category-card">
         <div class="hub-cat-title"><span>👥</span><span>التعيينات والحسابات</span></div>
         <div class="hub-sheets-list">
-          <button class="hub-sheet-btn" onclick="switchPortalTab('New rider\'s accounts')">
-            <div><span class="btn-title-en">New rider's accounts</span><span class="btn-title-ar">حسابات المناديب الجدد</span></div>
+          <button class="hub-sheet-btn" onclick="switchPortalTab('Hiring sheet')">
+            <div>
+              <span class="btn-title-en">Hiring sheet</span>
+              <span class="btn-title-ar">شيت التعيينات <span class="col-range-badge">A:I</span></span>
+            </div>
             <span class="arrow-icon">◀</span>
           </button>
-          <button class="hub-sheet-btn" onclick="switchPortalTab('Reactivation rider\'s accounts')">
-            <div><span class="btn-title-en">Reactivation rider's accounts</span><span class="btn-title-ar">حسابات المناديب الــ( معاد تنشيطها )</span></div>
+          <button class="hub-sheet-btn" onclick="switchPortalTab('Riders NEW Accounts')">
+            <div>
+              <span class="btn-title-en">Riders NEW Accounts</span>
+              <span class="btn-title-ar">حسابات المناديب الجدد <span class="col-range-badge">A:R</span></span>
+            </div>
+            <span class="arrow-icon">◀</span>
+          </button>
+          <button class="hub-sheet-btn" onclick="switchPortalTab('Riders Reactivation Accounts')">
+            <div>
+              <span class="btn-title-en">Riders Reactivation Accounts</span>
+              <span class="btn-title-ar">الحسابات المعاد تنشيطها <span class="col-range-badge">A:P</span></span>
+            </div>
             <span class="arrow-icon">◀</span>
           </button>
         </div>
@@ -1588,11 +1637,17 @@
         <div class="hub-cat-title"><span>💼</span><span>الشؤون الإدارية والمالية</span></div>
         <div class="hub-sheets-list">
           <button class="hub-sheet-btn" onclick="switchPortalTab('Wallet details')">
-            <div><span class="btn-title-en">Wallet details</span><span class="btn-title-ar">متابعه محافظ المناديب</span></div>
+            <div>
+              <span class="btn-title-en">Wallet details</span>
+              <span class="btn-title-ar">متابعة محافظ المناديب <span class="col-range-badge">A:G</span></span>
+            </div>
             <span class="arrow-icon">◀</span>
           </button>
-          <button class="hub-sheet-btn" onclick="switchPortalTab('Equipment')">
-            <div><span class="btn-title-en">Equipment</span><span class="btn-title-ar">العهد والمعدات المسحوبه خلال الشهر</span></div>
+          <button class="hub-sheet-btn" onclick="switchPortalTab('جرد العهده')">
+            <div>
+              <span class="btn-title-en">جرد العهده</span>
+              <span class="btn-title-ar">جرد العهدة والمعدات <span class="col-range-badge">A:G</span></span>
+            </div>
             <span class="arrow-icon">◀</span>
           </button>
         </div>
@@ -1601,20 +1656,25 @@
       <div class="hub-category-card">
         <div class="hub-cat-title"><span>⚖️</span><span>الجودة والأمان</span></div>
         <div class="hub-sheets-list">
-          <button class="hub-sheet-btn" onclick="switchPortalTab('Security Inquiry')">
-            <div><span class="btn-title-en">Security Inquiry</span><span class="btn-title-ar">الاستعلام والفحص الأمني</span></div>
+          <button class="hub-sheet-btn" onclick="switchPortalTab('Actions & Coaching  View ( Mohandssen )')">
+            <div>
+              <span class="btn-title-en">Actions &amp; Coaching View ( Mohandssen )</span>
+              <span class="btn-title-ar">الإيقافات والكوتشنج <span class="col-range-badge">A:I</span></span>
+            </div>
             <span class="arrow-icon">◀</span>
           </button>
-          <button class="hub-sheet-btn" onclick="switchPortalTab('Actions & Coaching')">
-            <div><span class="btn-title-en">Actions & Coaching</span><span class="btn-title-ar">الايقافات و الكوتشنج</span></div>
+          <button class="hub-sheet-btn" onclick="switchPortalTab('التصالحات')">
+            <div>
+              <span class="btn-title-en">التصالحات</span>
+              <span class="btn-title-ar">التصالحات القانونية <span class="col-range-badge">A:H</span></span>
+            </div>
             <span class="arrow-icon">◀</span>
           </button>
-          <button class="hub-sheet-btn" onclick="switchPortalTab('Legal Settlements')">
-            <div><span class="btn-title-en">Legal Settlements</span><span class="btn-title-ar">التصالحات القانونية</span></div>
-            <span class="arrow-icon">◀</span>
-          </button>
-          <button class="hub-sheet-btn" onclick="switchPortalTab('Invalid hiring')">
-            <div><span class="btn-title-en">Invalid hiring</span><span class="btn-title-ar">الاستعلامات المرفوضة</span></div>
+          <button class="hub-sheet-btn" onclick="switchPortalTab('invalid')">
+            <div>
+              <span class="btn-title-en">invalid</span>
+              <span class="btn-title-ar">الاستعلامات المرفوضة <span class="col-range-badge">A:H</span></span>
+            </div>
             <span class="arrow-icon">◀</span>
           </button>
         </div>
@@ -1656,7 +1716,7 @@
       <div class="switch-link"><a onclick="showOfficeLogin()">← رجوع لتسجيل دخول المشرفين</a></div>
     </div>
 
-    <!-- ================== 1. تبويب Manual Assigned ================== -->
+    <!-- ================== 1. تبويب الإسناد (Form Unassigned Mohandssein | A:N) ================== -->
     <div id="view-manual-assigned" class="dashboard-portal-view hidden">
       <div id="top-stats-container">
         <div class="stats-section-block">
@@ -1835,24 +1895,28 @@
   </div>
 
   <script>
-    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwRcAB39S8h26BgnCg3nvho8IIzqDWHzVJj0bJD_w3lDGeZgSwgRjFR2Ba0drZ1CIze/exec";
+    // رابط Web App النهائي (الإصدار 2) المرتبط بالشيت الجديد
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw27K_7Ke4p4dNeeUC2VlRe75AA0zc1O_bXw3A_QyNan_dbdXALQBl_qoUgBgfdGX0Bwg/exec";
 
+    // الصفحات الـ 14 المحددة بالضبط مع نطاقات الأعمدة الخاصة بكل صفحة
     const SHEET_BILINGUAL_META = {
-      "Manual Assigned": { en: "Manual Assigned", ar: "الاصين و الاسناد" },
-      "Hedcount Mohandssein": { en: "Hedcount Mohandssein", ar: "الهيدكاونت بالكامل" },
-      "Rider's daliy performance": { en: "Rider's daliy performance", ar: "الأداء اليومي للمناديب" },
-      "Rider's monthly performance": { en: "Rider's monthly performance", ar: "الأداء الشهري للمناديب" },
-      "Contract Follow up": { en: "Contract Follow up", ar: "متابعة تجديد العقود" },
-      "Report on cancelled orders": { en: "Report on cancelled orders", ar: "افادة الأوردرات الملغية" },
-      "New rider's accounts": { en: "New rider's accounts", ar: "حسابات المناديب الجدد" },
-      "Reactivation rider's accounts": { en: "Reactivation rider's accounts", ar: "حسابات المناديب الــ( معاد تنشيطها )" },
-      "Wallet details": { en: "Wallet details", ar: "متابعه محافظ المناديب" },
-      "Equipment": { en: "Equipment", ar: "العهد والمعدات المسحوبه خلال الشهر" },
-      "Security Inquiry": { en: "Security Inquiry", ar: "الاستعلام والفحص الأمني" },
-      "Actions & Coaching": { en: "Actions & Coaching", ar: "الايقافات و الكوتشنج" },
-      "Legal Settlements": { en: "Legal Settlements", ar: "التصالحات القانونية" },
-      "Invalid hiring": { en: "Invalid hiring", ar: "الاستعلامات المرفوضة" }
+      "جرد العهده": { en: "جرد العهده", ar: "جرد العهدة والمعدات", range: "A:G", endCol: 7 },
+      "Wallet details": { en: "Wallet details", ar: "متابعة محافظ المناديب", range: "A:G", endCol: 7 },
+      "تقرير اداء المناديب الشهري التراكمي": { en: "تقرير اداء المناديب الشهري التراكمي", ar: "الأداء الشهري التراكمي", range: "A:T", endCol: 20 },
+      "تقرير الاداء اليومي للمناديب": { en: "تقرير الاداء اليومي للمناديب", ar: "الأداء اليومي للمناديب", range: "A:T", endCol: 20 },
+      "افادة الاوردرات الكانسل": { en: "افادة الاوردرات الكانسل", ar: "إفادة الأوردرات الملغية", range: "A:R", endCol: 18 },
+      "متابعة انتهاء العقود": { en: "متابعة انتهاء العقود", ar: "متابعة تجديد العقود", range: "A:H", endCol: 8 },
+      "Hedcount Mohandssein": { en: "Hedcount Mohandssein", ar: "الهيدكاونت بالكامل", range: "A:K", endCol: 11 },
+      "Form Unassigned Mohandssein": { en: "Form Unassigned Mohandssein", ar: "الإسناد والتوزيع", range: "A:N", endCol: 14 },
+      "Actions & Coaching  View ( Mohandssen )": { en: "Actions & Coaching  View ( Mohandssen )", ar: "الإيقافات والكوتشنج", range: "A:I", endCol: 9 },
+      "Hiring sheet": { en: "Hiring sheet", ar: "شيت التعيينات", range: "A:I", endCol: 9 },
+      "Riders NEW Accounts": { en: "Riders NEW Accounts", ar: "حسابات المناديب الجدد", range: "A:R", endCol: 18 },
+      "Riders Reactivation Accounts": { en: "Riders Reactivation Accounts", ar: "الحسابات المعاد تنشيطها", range: "A:P", endCol: 16 },
+      "التصالحات": { en: "التصالحات", ar: "التصالحات القانونية", range: "A:H", endCol: 8 },
+      "invalid": { en: "invalid", ar: "الاستعلامات المرفوضة", range: "A:H", endCol: 8 }
     };
+
+    const ASSIGNED_SHEET_NAME = "Form Unassigned Mohandssein";
 
     const SUPERVISORS_DB = [
       { name: "سكاي ( محمد خالد )", pass: "1001" },
@@ -1895,6 +1959,18 @@
         : base;
     }
 
+    function enforceColumnRange(rows, sheetName) {
+      const meta = SHEET_BILINGUAL_META[sheetName];
+      if (!meta || !meta.endCol || !Array.isArray(rows) || rows.length === 0) return rows;
+      return rows.map(row => {
+        if (Array.isArray(row)) return row.slice(0, meta.endCol);
+        const keys = Object.keys(row).slice(0, meta.endCol);
+        const trimmed = {};
+        keys.forEach(k => { trimmed[k] = row[k]; });
+        return trimmed;
+      });
+    }
+
     function forceHideIntro() {
       const intro = document.getElementById('intro-screen');
       if (intro) intro.classList.add('fade-out');
@@ -1912,7 +1988,7 @@
         if (icon) icon.innerText = '☀️';
         if (label) label.innerText = 'نهاري';
       }
-      if (activeSheetTab === 'Manual Assigned' && currentRole === 'admin' && ridersData.length > 0) {
+      if (activeSheetTab === ASSIGNED_SHEET_NAME && currentRole === 'admin' && ridersData.length > 0) {
         renderSupervisorReport();
       }
     }
@@ -2014,7 +2090,7 @@
       }
 
       const savedTab = localStorage.getItem('auth_active_tab');
-      if (savedTab && savedTab !== "") {
+      if (savedTab && SHEET_BILINGUAL_META[savedTab]) {
         switchPortalTab(savedTab);
       } else {
         openPortalHub();
@@ -2054,7 +2130,7 @@
     function refreshCurrentTab() {
       if (!activeSheetTab || activeSheetTab === "") {
         openPortalHub();
-      } else if (activeSheetTab === 'Manual Assigned') {
+      } else if (activeSheetTab === ASSIGNED_SHEET_NAME) {
         fetchManualAssignedData();
       } else {
         fetchGenericSheetData(activeSheetTab);
@@ -2062,6 +2138,11 @@
     }
 
     function switchPortalTab(sheetName) {
+      if (!SHEET_BILINGUAL_META[sheetName]) {
+        openPortalHub();
+        return;
+      }
+
       activeSheetTab = sheetName;
       localStorage.setItem('auth_active_tab', sheetName);
 
@@ -2071,9 +2152,9 @@
       document.getElementById('portal-hub-view').classList.add('hidden');
       document.getElementById('portal-nav-bar').classList.remove('hidden');
 
-      const meta = SHEET_BILINGUAL_META[sheetName] || { en: sheetName, ar: "" };
+      const meta = SHEET_BILINGUAL_META[sheetName];
       const indicator = document.getElementById('active-sheet-indicator');
-      if (indicator) indicator.innerText = `${meta.en} (${meta.ar})`;
+      if (indicator) indicator.innerText = `${meta.en} (${meta.ar} | ${meta.range})`;
 
       document.querySelectorAll('.cat-item-btn').forEach(btn => {
         const onclickAttr = btn.getAttribute('onclick') || '';
@@ -2086,17 +2167,15 @@
         if (catBtn) catBtn.classList.toggle('has-active', !!hasActiveItem);
       });
 
-      if (sheetName === 'Manual Assigned') {
+      if (sheetName === ASSIGNED_SHEET_NAME) {
         document.getElementById('view-generic-portal').classList.add('hidden');
         document.getElementById('view-manual-assigned').classList.remove('hidden');
         fetchManualAssignedData();
       } else {
         document.getElementById('view-manual-assigned').classList.add('hidden');
         document.getElementById('view-generic-portal').classList.remove('hidden');
-        document.getElementById('generic-tab-title').innerHTML = `<span>${meta.en}</span> <span style="font-size: 13px; color: #fef3c7; font-weight: 800;">— ${meta.ar}</span>`;
-        if (document.documentElement.getAttribute('data-theme') === 'light') {
-          document.getElementById('generic-tab-title').innerHTML = `<span>${meta.en}</span> <span style="font-size: 13px; color: #1d4ed8; font-weight: 800;">— ${meta.ar}</span>`;
-        }
+        const accentHex = document.documentElement.getAttribute('data-theme') === 'light' ? '#1d4ed8' : '#fef3c7';
+        document.getElementById('generic-tab-title').innerHTML = `<span>${meta.en}</span> <span style="font-size: 13px; color: ${accentHex}; font-weight: 800;">— ${meta.ar} (${meta.range})</span>`;
         document.getElementById('generic-search-box').value = '';
         fetchGenericSheetData(sheetName);
       }
@@ -2154,16 +2233,16 @@
       ]);
 
       return {
-        id: getVal(['ID', 'الكود', 'كود']),
-        name: getVal(['الاسم', 'Name']),
+        id: getVal(['ID', 'الكود', 'كود', 'Rider ID']),
+        name: getVal(['الاسم', 'Name', 'Rider Name']),
         area: getVal(['المنطقة', 'Area', 'Zone', 'الزون']),
-        phone: getVal(['الهاتف', 'Phone', 'الموبايل', 'رقم الهاتف']),
+        phone: getVal(['الهاتف', 'Phone', 'الموبايل', 'رقم الهاتف', 'رقم التلفون']),
         yesterday: cleanDisplayValue(yesterdayFound),
         today: getVal(['Today', 'اليوم']),
         tomorrow: getVal(['Tomorrow', 'الغد']),
         tomorrowLater: getVal(['Tomorrow Later', 'الغد لاحقاً']),
-        feedback: getVal(['Fedback', 'Feedback', 'فيدباك', 'الملاحظات', 'ملاحظات']),
-        supervisor: getVal(['S.V', 's.v', 'المشرف', 'المشرف (S.V)', 'Supervisor', 'SV'])
+        feedback: getVal(['Fedback', 'Feedback', 'فيدباك', 'الملاحظات', 'ملاحظات', 'الافادة الحالية']),
+        supervisor: getVal(['S.V', 's.v', 'المشرف', 'المشرف (S.V)', 'المشرف المسئول', 'Supervisor', 'SV'])
       };
     }
 
@@ -2184,12 +2263,13 @@
 
     async function fetchManualAssignedData() {
       const spinner = document.getElementById('loading-spinner');
-      if (spinner) { spinner.classList.remove('hidden'); spinner.innerText = "⏳ جاري جلب وتحديث البيانات..."; }
+      if (spinner) { spinner.classList.remove('hidden'); spinner.innerText = "⏳ جاري جلب وتحديث البيانات (A:N)..."; }
       
       try {
-        const res = await fetch(`${SCRIPT_URL}?sheet=Manual Assigned`);
+        const res = await fetch(`${SCRIPT_URL}?sheet=${encodeURIComponent(ASSIGNED_SHEET_NAME)}&range=A:N`);
         const json = await res.json();
         let rawRows = json.data || (Array.isArray(json) ? json : []);
+        rawRows = enforceColumnRange(rawRows, ASSIGNED_SHEET_NAME);
         
         displaySheetLastUpdate(json.lastUpdated);
 
@@ -2850,7 +2930,7 @@
       const a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
       const fileSuffix = currentRole === "supervisor" ? `_${loggedInSupervisor}` : "";
-      a.download = `Manual_Assigned${fileSuffix}_${new Date().toISOString().slice(0, 10)}.csv`;
+      a.download = `Form_Unassigned_Mohandssein${fileSuffix}_${new Date().toISOString().slice(0, 10)}.csv`;
       a.click();
     }
 
@@ -2911,13 +2991,14 @@
       thead.innerHTML = '';
       tbody.innerHTML = '';
       spinner.classList.remove('hidden');
-      const meta = SHEET_BILINGUAL_META[sheetName] || { en: sheetName, ar: "" };
-      spinner.innerText = `⏳ جاري جلب بيانات: ${meta.en}...`;
+      const meta = SHEET_BILINGUAL_META[sheetName] || { en: sheetName, ar: "", range: "" };
+      spinner.innerText = `⏳ جاري جلب بيانات: ${meta.en} (${meta.range})...`;
 
       try {
-        const res = await fetch(`${SCRIPT_URL}?sheet=${encodeURIComponent(sheetName)}`);
+        const res = await fetch(`${SCRIPT_URL}?sheet=${encodeURIComponent(sheetName)}&range=${encodeURIComponent(meta.range || "")}`);
         const json = await res.json();
-        const rawRows = json.data || (Array.isArray(json) ? json : []);
+        let rawRows = json.data || (Array.isArray(json) ? json : []);
+        rawRows = enforceColumnRange(rawRows, sheetName);
         displaySheetLastUpdate(json.lastUpdated);
 
         if (rawRows.length === 0) {
@@ -3285,7 +3366,6 @@
       applyTheme(localStorage.getItem('dashboard_theme') || 'dark');
       initSupervisorLoginDropdown();
 
-      // ضمان إخفاء الشاشة بعد ثانيتين ونصف كحد أقصى حتى لو تأخر المتصفح
       setTimeout(forceHideIntro, 2500);
 
       const savedRole = localStorage.getItem('auth_role');
