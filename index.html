@@ -278,7 +278,6 @@
       border-color: #93c5fd;
     }
 
-    /* القائمة الرئيسية */
     #portal-hub-view {
       position: relative;
       min-height: calc(100vh - 70px);
@@ -542,7 +541,6 @@
       color: #ffffff;
     }
 
-    /* شريط الأقسام السفلي */
     .portal-categories-bar {
       background: var(--bg-card);
       border-bottom: 1px solid var(--border-subtle);
@@ -705,7 +703,6 @@
       color: #1d4ed8;
     }
 
-    /* الحاويات والبطاقات */
     .container {
       width: 98%;
       max-width: 1800px;
@@ -722,7 +719,6 @@
       box-shadow: var(--card-shadow);
     }
 
-    /* تسجيل الدخول */
     .auth-wrapper {
       max-width: 450px;
       margin: 40px auto;
@@ -831,7 +827,6 @@
       color: #1d4ed8;
     }
 
-    /* الأزرار والإحصائيات */
     .btn {
       padding: 8px 14px;
       border-radius: 8px;
@@ -948,7 +943,6 @@
       font-weight: 700;
     }
 
-    /* تقارير الزونات */
     .zone-section-block {
       margin-bottom: 30px;
     }
@@ -1028,7 +1022,6 @@
       font-size: 13px !important;
     }
 
-    /* أدوات الفلترة والجداول */
     .table-header-tools {
       display: flex;
       justify-content: space-between;
@@ -1234,7 +1227,6 @@
       background: rgba(0, 0, 0, 0.08);
     }
 
-    /* البادجات والحالات */
     .badge-yesterday-absence {
       background: #050507 !important;
       color: #ff4d5a !important;
@@ -1427,7 +1419,6 @@
     </div>
   </header>
 
-  <!-- شريط التنقل السريع للأقسام -->
   <nav id="portal-nav-bar" class="portal-categories-bar hidden">
     <button class="btn-return-hub" onclick="openPortalHub()">🏠 القائمة الرئيسية</button>
 
@@ -1538,7 +1529,6 @@
     </div>
   </nav>
 
-  <!-- القائمة الرئيسية (الـ 14 تبويب المحددين) -->
   <div id="portal-hub-view" class="hidden">
     <div class="quran-header-banner">
       <h2 class="quran-ayah">🤍 وَقُلْ رَبِّ زِدْنِي عِلْمًا 🤍</h2>
@@ -1716,7 +1706,7 @@
       <div class="switch-link"><a onclick="showOfficeLogin()">← رجوع لتسجيل دخول المشرفين</a></div>
     </div>
 
-    <!-- ================== 1. تبويب الإسناد (Form Unassigned Mohandssein | A:N) ================== -->
+    <!-- ================== 1. تبويب الإسناد (Form Unassigned Mohandssein | 14 عمود A:N) ================== -->
     <div id="view-manual-assigned" class="dashboard-portal-view hidden">
       <div id="top-stats-container">
         <div class="stats-section-block">
@@ -1790,7 +1780,7 @@
 
           <div class="multiselect-container" id="yesterday-multiselect-box">
             <button type="button" class="multiselect-btn" onclick="toggleYesterdayDropdown()">
-              <span id="yesterday-multiselect-label">تشغيلة الأمس (الكل)</span>
+              <span id="yesterday-multiselect-label">ساعات الأمس (الكل)</span>
               <span style="font-size: 10px;">▼</span>
             </button>
             <div class="multiselect-dropdown" id="yesterday-dropdown-list">
@@ -1831,12 +1821,16 @@
                 <th class="col-name">الاسم</th>
                 <th class="col-area">المنطقة</th>
                 <th class="col-phone">الهاتف</th>
-                <th class="col-yesterday">تشغيلة الأمس</th>
-                <th class="col-badge">اليوم (Today)</th>
-                <th class="col-badge">الغد (Tomorrow)</th>
-                <th class="col-badge">الغد لاحقاً</th>
+                <th class="col-wallet">رصيد المحفظة</th>
+                <th class="col-yesterday">ساعات الأمس</th>
+                <th class="col-badge">Today</th>
+                <th class="col-hours">ساعات اليوم</th>
+                <th class="col-badge">Tomorrow</th>
+                <th class="col-hours">ساعات الغد</th>
+                <th class="col-badge">Tomorrow Later</th>
+                <th class="col-hours">ساعات بعد غد</th>
                 <th class="col-fb">Feedback</th>
-                <th class="col-sv">المشرف (S.V)</th>
+                <th class="col-sv">Supervisor</th>
               </tr>
             </thead>
             <tbody id="riders-tbody"></tbody>
@@ -1895,10 +1889,8 @@
   </div>
 
   <script>
-    // رابط Web App النهائي (الإصدار 2) المرتبط بالشيت الجديد
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw27K_7Ke4p4dNeeUC2VlRe75AA0zc1O_bXw3A_QyNan_dbdXALQBl_qoUgBgfdGX0Bwg/exec";
 
-    // الصفحات الـ 14 المحددة بالضبط مع نطاقات الأعمدة الخاصة بكل صفحة
     const SHEET_BILINGUAL_META = {
       "جرد العهده": { en: "جرد العهده", ar: "جرد العهدة والمعدات", range: "A:G", endCol: 7 },
       "Wallet details": { en: "Wallet details", ar: "متابعة محافظ المناديب", range: "A:G", endCol: 7 },
@@ -2191,58 +2183,57 @@
       }
     }
 
-    function cleanDisplayValue(val) {
-      if (val === undefined || val === null) return '0.00';
+    function cleanDisplayValue(val, fallback = '-') {
+      if (val === undefined || val === null) return fallback;
       const s = String(val).trim();
-      return (s === '' || s === '-' || s === 'null' || s === 'undefined') ? '0.00' : s;
+      return (s === '' || s === 'null' || s === 'undefined') ? fallback : s;
     }
 
     function normalizeRider(raw) {
-      const getVal = (keys) => {
-        for (let k of keys) {
-          for (let rawKey of Object.keys(raw)) {
-            const cleanRaw = rawKey.trim().toLowerCase().replace(/[\s_\-]/g, '');
-            const cleanTarget = k.trim().toLowerCase().replace(/[\s_\-]/g, '');
-            if (cleanRaw === cleanTarget && raw[rawKey] !== undefined && raw[rawKey] !== null) {
-              const strVal = String(raw[rawKey]).trim();
-              if (strVal !== '') return strVal;
-            }
-          }
-        }
+      const keysArr = (!Array.isArray(raw) && raw && typeof raw === 'object') ? Object.keys(raw) : [];
+
+      const getByIndex = (idx) => {
+        if (Array.isArray(raw)) return raw[idx] !== undefined ? String(raw[idx]).trim() : '';
+        if (keysArr[idx] !== undefined) return raw[keysArr[idx]] !== undefined ? String(raw[keysArr[idx]]).trim() : '';
         return '';
       };
 
-      if (Array.isArray(raw)) {
-        return {
-          id: String(raw[0] || '').trim(),
-          name: String(raw[1] || '').trim(),
-          area: String(raw[2] || '').trim(),
-          phone: String(raw[3] || '').trim(),
-          yesterday: cleanDisplayValue(raw[4]),
-          today: String(raw[5] || '').trim(),
-          tomorrow: String(raw[6] || '').trim(),
-          tomorrowLater: String(raw[7] || '').trim(),
-          feedback: String(raw[8] || '').trim(),
-          supervisor: String(raw[9] || '').trim()
-        };
-      }
+      const getVal = (keys, fallbackIdx = -1) => {
+        if (!Array.isArray(raw) && raw && typeof raw === 'object') {
+          for (let k of keys) {
+            for (let rawKey of keysArr) {
+              const cleanRaw = rawKey.trim().toLowerCase().replace(/[\s_\-]/g, '');
+              const cleanTarget = k.trim().toLowerCase().replace(/[\s_\-]/g, '');
+              if (cleanRaw === cleanTarget && raw[rawKey] !== undefined && raw[rawKey] !== null) {
+                const strVal = String(raw[rawKey]).trim();
+                if (strVal !== '') return strVal;
+              }
+            }
+          }
+        }
+        return fallbackIdx >= 0 ? getByIndex(fallbackIdx) : '';
+      };
 
       const yesterdayFound = getVal([
-        'تشغيلة الأمس', 'تشغيله الامس', 'تشغيله الأمس', 'تشغيلة الامس',
+        'ساعات الامس', 'ساعات الأمس', 'تشغيلة الأمس', 'تشغيله الامس',
         'الساعات الفعليه', 'الساعات الفعلية', 'ساعات العمل', 'الامس', 'الأمس', 'Yesterday'
-      ]);
+      ], 5);
 
       return {
-        id: getVal(['ID', 'الكود', 'كود', 'Rider ID']),
-        name: getVal(['الاسم', 'Name', 'Rider Name']),
-        area: getVal(['المنطقة', 'Area', 'Zone', 'الزون']),
-        phone: getVal(['الهاتف', 'Phone', 'الموبايل', 'رقم الهاتف', 'رقم التلفون']),
-        yesterday: cleanDisplayValue(yesterdayFound),
-        today: getVal(['Today', 'اليوم']),
-        tomorrow: getVal(['Tomorrow', 'الغد']),
-        tomorrowLater: getVal(['Tomorrow Later', 'الغد لاحقاً']),
-        feedback: getVal(['Fedback', 'Feedback', 'فيدباك', 'الملاحظات', 'ملاحظات', 'الافادة الحالية']),
-        supervisor: getVal(['S.V', 's.v', 'المشرف', 'المشرف (S.V)', 'المشرف المسئول', 'Supervisor', 'SV'])
+        id: getVal(['ID', 'الكود', 'كود', 'Rider ID'], 0),
+        name: getVal(['الاسم', 'Name', 'Rider Name'], 1),
+        area: getVal(['المنطقة', 'Area', 'Zone', 'الزون'], 2),
+        phone: getVal(['الهاتف', 'Phone', 'الموبايل', 'رقم الهاتف', 'رقم التلفون'], 3),
+        wallet: cleanDisplayValue(getVal(['رصيد المحفظة', 'المحفظة', 'Wallet'], 4), '-'),
+        yesterday: cleanDisplayValue(yesterdayFound, '-'),
+        today: getVal(['Today', 'اليوم'], 6),
+        hoursToday: cleanDisplayValue(getVal(['الساعات المحجوزة اليوم', 'ساعات اليوم', 'Hours Today'], 7), '-'),
+        tomorrow: getVal(['Tomorrow', 'الغد'], 8),
+        hoursTomorrow: cleanDisplayValue(getVal(['الساعات المحجوزة غدا', 'الساعات المحجوزة غداً', 'ساعات الغد', 'Hours Tomorrow'], 9), '-'),
+        tomorrowLater: getVal(['Tomorrow Later', 'الغد لاحقاً', 'بعد غد'], 10),
+        hoursTomorrowLater: cleanDisplayValue(getVal(['الساعات المحجوزة بعد غدا', 'الساعات المحجوزة بعد غداً', 'ساعات بعد غد', 'Hours Tomorrow Later'], 11), '-'),
+        feedback: getVal(['Fedback', 'Feedback', 'فيدباك', 'الملاحظات', 'ملاحظات', 'الافادة الحالية'], 12),
+        supervisor: getVal(['Supervisor', 'S.V', 's.v', 'المشرف', 'المشرف (S.V)', 'المشرف المسئول', 'SV'], 13)
       };
     }
 
@@ -2350,7 +2341,7 @@
           clean.includes('غياب')) {
         return `<span class="badge-yesterday-absence">${raw}</span>`;
       }
-      return raw || '0.00';
+      return raw || '-';
     }
 
     function renderFeedbackCell(fb) {
@@ -2500,7 +2491,7 @@
       const label = document.getElementById('yesterday-multiselect-label');
       if (!label) return;
       if (selectedYesterdaySet.size === 0) {
-        label.innerText = 'تشغيلة الأمس (الكل)';
+        label.innerText = 'ساعات الأمس (الكل)';
       } else if (selectedYesterdaySet.size === 1) {
         label.innerText = Array.from(selectedYesterdaySet)[0];
       } else {
@@ -2903,12 +2894,16 @@
           <td class="copyable col-name" onclick="copyToClipboard('${r.name}', event)"><strong>${r.name || '-'}</strong></td>
           <td class="copyable col-area" onclick="copyToClipboard('${r.area}', event)">${r.area || '-'}</td>
           <td class="copyable col-phone" onclick="copyToClipboard('${r.phone}', event)"><span style="direction: ltr; display: inline-block;">📞 ${r.phone || '-'}</span></td>
+          <td class="copyable col-wallet" onclick="copyToClipboard('${r.wallet}', event)">${r.wallet || '-'}</td>
           <td class="copyable col-yesterday" onclick="copyToClipboard('${r.yesterday}', event)">
             ${renderYesterdayCell(r.yesterday)}
           </td>
           <td class="copyable col-badge" onclick="copyToClipboard('${r.today}', event)"><span class="badge ${getBadgeClass(r.today)}">${r.today || '-'}</span></td>
+          <td class="copyable col-hours" onclick="copyToClipboard('${r.hoursToday}', event)">${r.hoursToday || '-'}</td>
           <td class="copyable col-badge" onclick="copyToClipboard('${r.tomorrow}', event)"><span class="badge ${getBadgeClass(r.tomorrow)}">${r.tomorrow || '-'}</span></td>
+          <td class="copyable col-hours" onclick="copyToClipboard('${r.hoursTomorrow}', event)">${r.hoursTomorrow || '-'}</td>
           <td class="copyable col-badge" onclick="copyToClipboard('${r.tomorrowLater}', event)"><span class="badge ${getBadgeClass(r.tomorrowLater)}">${r.tomorrowLater || '-'}</span></td>
+          <td class="copyable col-hours" onclick="copyToClipboard('${r.hoursTomorrowLater}', event)">${r.hoursTomorrowLater || '-'}</td>
           <td class="copyable col-fb" onclick="copyToClipboard('${r.feedback}', event)">${renderFeedbackCell(r.feedback)}</td>
           <td class="copyable col-sv" onclick="copyToClipboard('${displaySv}', event)"><strong>${displaySv}</strong></td>
         `;
@@ -2920,11 +2915,11 @@
     function exportToExcel() {
       const dataToExport = getFilteredRiders();
       if (!dataToExport || dataToExport.length === 0) return alert("لا توجد بيانات متاحة للتصدير حالياً.");
-      const headers = ["#", "ID", "الاسم", "المنطقة", "الهاتف", "تشغيلة الأمس", "اليوم (Today)", "الغد (Tomorrow)", "الغد لاحقاً", "Feedback", "المشرف (S.V)"];
+      const headers = ["#", "ID", "الاسم", "المنطقة", "الهاتف", "رصيد المحفظة", "ساعات الأمس", "Today", "ساعات اليوم", "Tomorrow", "ساعات الغد", "Tomorrow Later", "ساعات بعد غد", "Feedback", "Supervisor"];
       let csv = headers.join(",") + "\r\n";
       dataToExport.forEach((row, i) => {
         const svVal = currentRole === "supervisor" ? (row.supervisor || loggedInSupervisor) : row.supervisor;
-        csv += [i + 1, row.id, `"${row.name}"`, `"${row.area}"`, row.phone, row.yesterday, row.today, row.tomorrow, row.tomorrowLater, `"${row.feedback}"`, `"${svVal}"`].join(",") + "\r\n";
+        csv += [i + 1, row.id, `"${row.name}"`, `"${row.area}"`, row.phone, `"${row.wallet}"`, `"${row.yesterday}"`, row.today, `"${row.hoursToday}"`, row.tomorrow, `"${row.hoursTomorrow}"`, row.tomorrowLater, `"${row.hoursTomorrowLater}"`, `"${row.feedback}"`, `"${svVal}"`].join(",") + "\r\n";
       });
       const blob = new Blob(["\uFEFF" + csv], { type: 'text/csv;charset=utf-8;' });
       const a = document.createElement("a");
